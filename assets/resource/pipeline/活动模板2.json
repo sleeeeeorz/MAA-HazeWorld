@@ -1,0 +1,771 @@
+{
+    "$__mpe_config_活动模板2": {
+        "$__mpe_code": {
+            "prefix": "",
+            "coordinateMode": "absolute-v1",
+            "lastSyncTime": 1796570750021,
+            "isModifiedExternally": false,
+            "isDeleted": false,
+            "filePath": "D:\\MAA\\MAA-HazeWorld\\assets\\resource\\pipeline\\活动模板2.json",
+            "savedViewport": {
+                "x": 527,
+                "y": 330,
+                "zoom": 0.32
+            },
+            "filename": "活动模板2",
+            "version": "v2.1.3"
+        }
+    },
+    "活动2·一键领取（预案笔记）": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1075,
+                    639,
+                    125,
+                    31
+                ],
+                "expected": [
+                    "一鍵領取"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "活动2·获得资源（预案笔记）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4160,
+                "y": 790
+            }
+        }
+    },
+    "活动2·获得资源（预案笔记）": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    546,
+                    230,
+                    197,
+                    81
+                ],
+                "template": [
+                    "获得资源.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    306,
+                    14,
+                    86,
+                    38
+                ]
+            }
+        },
+        "post_delay": 1000,
+        "next": [
+            "活动2·返回主界面（预案笔记）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4480,
+                "y": 748
+            }
+        }
+    },
+    "活动2·返回主界面（预案笔记）": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "返回主界面.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "活动2·确认返回（预案笔记后）",
+            "[JumpBack]活动2·点眼睛（预案笔记后）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4800,
+                "y": 709
+            }
+        }
+    },
+    "活动2·MAX": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    769,
+                    224,
+                    53,
+                    25
+                ],
+                "expected": [
+                    "MAX"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "活动2·开始扫荡"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1600,
+                "y": 683
+            }
+        }
+    },
+    "活动2·TOUCH TO EXIT": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    545,
+                    647,
+                    192,
+                    25
+                ],
+                "expected": [
+                    "TOUCH TO EXIT"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "活动2·返回主界面（扫荡后）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2560,
+                "y": 712
+            }
+        }
+    },
+    "活动2·体力检查": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "energy_below",
+                "custom_recognition_param": {
+                    "limit": 5,
+                    "roi": [
+                        600,
+                        25,
+                        240,
+                        90
+                    ]
+                }
+            }
+        },
+        "next": [
+            "活动2·结束任务（活动模板2）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 320,
+                "y": -462
+            }
+        }
+    },
+    "活动2·体力检查-前点": {
+        "next": [
+            "活动2·体力检查"
+        ],
+        "on_error": [
+            "活动2·风雪薄明"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": -320,
+                "y": -413
+            }
+        }
+    },
+    "活动2·噩梦": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    881,
+                    472,
+                    310,
+                    93
+                ],
+                "template": [
+                    "“锡蒙利”讨伐战-噩梦.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "活动2·新建节点53"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 960,
+                "y": 258
+            }
+        }
+    },
+    "活动2·困难": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    882,
+                    359,
+                    313,
+                    101
+                ],
+                "template": [
+                    "“锡蒙利”讨伐战-困难.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "活动2·新建节点53"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 960,
+                "y": 657
+            }
+        }
+    },
+    "活动2·地狱": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    884,
+                    584,
+                    303,
+                    96
+                ],
+                "template": [
+                    "“锡蒙利”讨伐战-地狱.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "活动2·新建节点53"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 960,
+                "y": 1056
+            }
+        }
+    },
+    "活动2·点眼睛（扫荡后）": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "眼睛.png"
+                ],
+                "threshold": [
+                    0.95
+                ]
+            }
+        },
+        "next": [
+            "活动2·关闭弹窗（扫荡后）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3200,
+                "y": 375
+            }
+        }
+    },
+    "活动2·点眼睛（预案笔记后）": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "眼睛.png"
+                ],
+                "threshold": [
+                    0.95
+                ]
+            }
+        },
+        "next": [
+            "活动2·关闭弹窗（预案笔记后）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 5120,
+                "y": 1034
+            }
+        }
+    },
+    "活动2·废墟上的方阵": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    929,
+                    452,
+                    273,
+                    167
+                ],
+                "template": [
+                    "废墟上的方阵.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "活动2·扫荡"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 320,
+                "y": 272
+            }
+        }
+    },
+    "活动2·开始扫荡": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    580,
+                    524,
+                    116,
+                    37
+                ],
+                "expected": [
+                    "开始扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "活动2·确认"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1920,
+                "y": 683
+            }
+        }
+    },
+    "活动2·扫荡": {
+        "next": [
+            "活动2·简单",
+            "活动2·普通",
+            "活动2·困难",
+            "活动2·噩梦",
+            "活动2·地狱"
+        ],
+        "on_error": [
+            "活动2·结束任务（活动模板2）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 640,
+                "y": 337
+            }
+        }
+    },
+    "活动2·新建节点53": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    701,
+                    565,
+                    56,
+                    26
+                ],
+                "expected": [
+                    "扫荡"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "活动2·MAX"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1280,
+                "y": 683
+            }
+        }
+    },
+    "活动2·返回主界面（扫荡后）": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "返回主界面.png"
+                ],
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "活动2·点眼睛（扫荡后）",
+            "活动2·确认返回（扫荡后）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2880,
+                "y": 640
+            }
+        }
+    },
+    "活动2·普通": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    882,
+                    244,
+                    313,
+                    99
+                ],
+                "template": [
+                    "“冬季清扫”活动-普通.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "活动2·新建节点53"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 960,
+                "y": 1455
+            }
+        }
+    },
+    "活动2·关闭弹窗（扫荡后）": {
+        "pre_delay": 1000,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    40,
+                    22,
+                    44,
+                    28
+                ]
+            }
+        },
+        "post_delay": 5000,
+        "$__mpe_code": {
+            "position": {
+                "x": 3520,
+                "y": 389
+            }
+        }
+    },
+    "活动2·关闭弹窗（预案笔记后）": {
+        "pre_delay": 1000,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    40,
+                    22,
+                    44,
+                    28
+                ]
+            }
+        },
+        "post_delay": 5000,
+        "$__mpe_code": {
+            "position": {
+                "x": 5440,
+                "y": 1048
+            }
+        }
+    },
+    "活动2·确认": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    609,
+                    597,
+                    66,
+                    34
+                ],
+                "expected": [
+                    "确认1"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 3000,
+        "next": [
+            "活动2·TOUCH TO EXIT"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2240,
+                "y": 683
+            }
+        }
+    },
+    "活动2·确认返回（扫荡后）": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "设置.png"
+                ],
+                "threshold": [
+                    0.95
+                ]
+            }
+        },
+        "next": [
+            "活动2·风雪薄明（预案笔记入口）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3200,
+                "y": 738
+            }
+        }
+    },
+    "活动2·确认返回（预案笔记后）": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "设置.png"
+                ],
+                "threshold": [
+                    0.95
+                ]
+            }
+        },
+        "next": [
+            "活动2·结束任务（预案笔记后）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 5120,
+                "y": 678
+            }
+        }
+    },
+    "活动2·简单": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    879,
+                    127,
+                    325,
+                    105
+                ],
+                "template": [
+                    "“冬季清扫”活动-简单.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "活动2·新建节点53"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 960,
+                "y": -141
+            }
+        }
+    },
+    "活动2·结束任务（扫荡后）": {
+        "action": {
+            "type": "StopTask"
+        },
+        "post_delay": 5000,
+        "$__mpe_code": {
+            "position": {
+                "x": -320,
+                "y": -664
+            }
+        }
+    },
+    "活动2·结束任务（预案笔记后）": {
+        "action": {
+            "type": "StopTask"
+        },
+        "post_delay": 5000,
+        "$__mpe_code": {
+            "position": {
+                "x": 5440,
+                "y": 725
+            }
+        }
+    },
+    "活动2·结束任务（活动模板2）": {
+        "action": {
+            "type": "StopTask"
+        },
+        "post_delay": 5000,
+        "$__mpe_code": {
+            "position": {
+                "x": 960,
+                "y": -403
+            }
+        }
+    },
+    "活动2·风雪薄明": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    21,
+                    68,
+                    184,
+                    300
+                ],
+                "template": [
+                    "风雪薄明.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "活动2·废墟上的方阵"
+        ],
+        "on_error": [
+            "活动2·结束任务（活动模板2）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 0,
+                "y": -346
+            }
+        }
+    },
+    "活动2·预案笔记": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    46,
+                    583,
+                    104,
+                    30
+                ],
+                "expected": [
+                    "预案笔记"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "活动2·一键领取（预案笔记）"
+        ],
+        "on_error": [
+            "活动2·返回主界面（预案笔记）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3840,
+                "y": 730
+            }
+        }
+    },
+    "活动2·风雪薄明（预案笔记入口）": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    21,
+                    68,
+                    184,
+                    300
+                ],
+                "template": [
+                    "风雪薄明.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 3000,
+        "next": [
+            "活动2·预案笔记"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3520,
+                "y": 716
+            }
+        }
+    }
+}

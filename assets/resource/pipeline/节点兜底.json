@@ -724,5 +724,122 @@
                 "y": -1220
             }
         }
+    },
+    "活动2·入口": {
+        "timeout": 5000,
+        "next": [
+            "活动2·主界面判断"
+        ],
+        "on_error": [
+            "活动2·入口-后点"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 0,
+                "y": 0
+            }
+        }
+    },
+    "活动2·入口-后点": {
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "timeout": 5000,
+        "next": [
+            "活动2·小房子"
+        ],
+        "on_error": [
+            "活动2·返回"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 0,
+                "y": 0
+            }
+        }
+    },
+    "活动2·小房子": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "返回主界面.png"
+                ],
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 5000,
+        "next": [
+            "活动2·主界面判断"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 0,
+                "y": 0
+            }
+        }
+    },
+    "活动2·主界面判断": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "设置.png"
+                ],
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "timeout": 5000,
+        "max_hit": 8,
+        "post_delay": 5000,
+        "next": [
+            "活动2·体力检查-前点"
+        ],
+        "on_error": [
+            "活动2·返回"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 0,
+                "y": 0
+            }
+        }
+    },
+    "活动2·返回": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "左上角返回.png"
+                ],
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "max_hit": 5,
+        "post_delay": 5000,
+        "next": [
+            "活动2·主界面判断"
+        ],
+        "on_error": [
+            "活动2·返回"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 0,
+                "y": 0
+            }
+        }
     }
 }

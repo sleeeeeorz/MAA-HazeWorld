@@ -6,7 +6,7 @@
     "license": "MIT",
     "welcome": "欢迎使用 MAA-HazeWorld（苍雾世界自动化）！\n\n使用步骤：\n1. 先勾选「游戏初始化」，把游戏拉起来\n2. 按需勾选其他任务，点开始运行\n\n任务说明：\n- 每日日常准备：签到、邮箱、商城礼包、好友点赞、每周演习兑换，各段在齿轮里单独开关\n- 每日演习：北京时间 每日 2:00~6:00、周日 23:00~周一 10:00 自动跳过；补充演习卷可单独关\n- 主线扫荡：异兽清剿 / 核心制造 / 队员特训 / 装甲进阶 四选一\n- 活动扫荡：活动结束后自动跳过；扫完想抽卡就打开「活动抽卡」\n- 每月兑换商店（测试版）：荣誉凭证按周、兑换商店按月记录，已兑换自动跳过\n\n所有开关都在任务右侧的齿轮里。",
     "github": "https://github.com/sleeeeeorz/MAA-HazeWorld",
-    "version": "1.2.5",
+    "version": "1.2.6",
     // Mirror酱为第三方分发服务，新项目默认关闭
     // 若有需要请联系 Mirror 酱 开通，直接自行开启是无法使用的
     // "mirrorchyan_rid": "MaaXXX",
@@ -84,12 +84,13 @@
         },
         {
             "name": "活动",
-            "entry": "活动-入口",
+            "entry": "活动2·入口",
             "label": "活动扫荡",
-            "description": "扫荡当期活动（活动时间：10-29 10:00 ~ 12-02 23:00）；活动结束后会自动跳过，不需要手动关。\n扫荡完想在活动界面顺便抽卡，就把下面的「活动抽卡」打开。",
+            "description": "扫荡当期活动（活动时间：12-03 10:00 ~ 12-29 23:00）；活动结束后会自动跳过，不需要手动关。\n流程：先按所选难度扫荡 BOSS，扫荡完再领「预案笔记」任务奖励（可关）。",
             "group": [],
             "option": [
-                "活动抽卡"
+                "预案笔记",
+                "BOSS难度"
             ]
         },
         {
@@ -160,6 +161,136 @@
         }
     ],
     "option": {
+        "预案笔记": {
+            "type": "switch",
+            "label": "预案笔记",
+            "description": "开启后扫荡完再领预案笔记任务奖励",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "label": "开",
+                    "pipeline_override": {}
+                },
+                {
+                    "name": "No",
+                    "label": "关",
+                    "pipeline_override": {
+                        "活动2·确认返回（扫荡后）": {
+                            "next": [
+                                "活动2·结束任务（扫荡后）"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "BOSS难度": {
+            "type": "select",
+            "label": "选择难度",
+            "default_case": "简单",
+            "cases": [
+                {
+                    "name": "简单",
+                    "label": "简单",
+                    "pipeline_override": {
+                        "活动2·扫荡": {
+                            "next": [
+                                "活动2·简单"
+                            ]
+                        },
+                        "活动2·体力检查": {
+                            "recognition": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_recognition": "energy_below",
+                                    "custom_recognition_param": { "limit": 5, "roi": [600, 25, 240, 90] }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "普通",
+                    "label": "普通",
+                    "pipeline_override": {
+                        "活动2·扫荡": {
+                            "next": [
+                                "活动2·普通"
+                            ]
+                        },
+                        "活动2·体力检查": {
+                            "recognition": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_recognition": "energy_below",
+                                    "custom_recognition_param": { "limit": 10, "roi": [600, 25, 240, 90] }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "困难",
+                    "label": "困难",
+                    "pipeline_override": {
+                        "活动2·扫荡": {
+                            "next": [
+                                "活动2·困难"
+                            ]
+                        },
+                        "活动2·体力检查": {
+                            "recognition": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_recognition": "energy_below",
+                                    "custom_recognition_param": { "limit": 15, "roi": [600, 25, 240, 90] }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "噩梦",
+                    "label": "噩梦",
+                    "pipeline_override": {
+                        "活动2·扫荡": {
+                            "next": [
+                                "活动2·噩梦"
+                            ]
+                        },
+                        "活动2·体力检查": {
+                            "recognition": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_recognition": "energy_below",
+                                    "custom_recognition_param": { "limit": 20, "roi": [600, 25, 240, 90] }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "地狱",
+                    "label": "地狱",
+                    "pipeline_override": {
+                        "活动2·扫荡": {
+                            "next": [
+                                "活动2·地狱"
+                            ]
+                        },
+                        "活动2·体力检查": {
+                            "recognition": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_recognition": "energy_below",
+                                    "custom_recognition_param": { "limit": 25, "roi": [600, 25, 240, 90] }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
         "远征时长": {
             "type": "select",
             "label": "远征时长",
@@ -1545,9 +1676,9 @@
                     "name": "No",
                     "label": "不领",
                     "pipeline_override": {
-                        "获得资源（每X任务）": {
+                        "获得资源（任务）": {
                             "next": [
-                                "获得资源（每X任务）_副本1"
+                                "获得资源（任务·每日完成）"
                             ]
                         }
                     }
@@ -1567,9 +1698,9 @@
                     "name": "No",
                     "label": "不领",
                     "pipeline_override": {
-                        "获得资源（每X任务）_副本2": {
+                        "获得资源（任务·每周入口）": {
                             "next": [
-                                "获得资源（每X任务）_副本1_副本1"
+                                "获得资源（任务·每周90）"
                             ]
                         }
                     }
@@ -1589,9 +1720,9 @@
                     "name": "No",
                     "label": "不领",
                     "pipeline_override": {
-                        "获得资源（每X任务）_副本1_副本1": {
+                        "获得资源（任务·每周90）": {
                             "next": [
-                                "获得资源（每X任务）_副本1_副本1_副本1"
+                                "获得资源（任务·每周90）"
                             ]
                         }
                     }
@@ -1611,9 +1742,9 @@
                     "name": "No",
                     "label": "不领",
                     "pipeline_override": {
-                        "获得资源（每X任务）_副本3": {
+                        "获得资源（任务·每月入口）": {
                             "next": [
-                                "获得资源（每X任务）_副本1_副本2"
+                                "获得资源（任务·每月150）"
                             ]
                         }
                     }
@@ -1633,9 +1764,9 @@
                     "name": "No",
                     "label": "不领",
                     "pipeline_override": {
-                        "获得资源（每X任务）_副本1_副本2": {
+                        "获得资源（任务·每月150）": {
                             "next": [
-                                "获得资源（每X任务）_副本1_副本2_副本1"
+                                "获得资源（任务·每月300）"
                             ]
                         }
                     }
@@ -1655,9 +1786,9 @@
                     "name": "No",
                     "label": "不领",
                     "pipeline_override": {
-                        "获得资源（每X任务）_副本1_副本2_副本1": {
+                        "获得资源（任务·每月300）": {
                             "next": [
-                                "获得资源（每X任务）_副本1_副本2_副本2"
+                                "获得资源（任务·每月完成）"
                             ]
                         }
                     }

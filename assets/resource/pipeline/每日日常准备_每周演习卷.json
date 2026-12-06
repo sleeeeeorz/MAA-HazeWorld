@@ -32,30 +32,6 @@
             }
         }
     },
-    "MAX（演习）_副本1": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "expected": [
-                    "MAX"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 5000,
-        "focus": "选择最大数量",
-        "next": [
-            "确认购买（演习）"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1499,
-                "y": 355
-            }
-        }
-    },
     "兑换商店（演习）": {
         "recognition": {
             "type": "OCR",
@@ -251,7 +227,7 @@
         },
         "post_delay": 5000,
         "next": [
-            "MAX（演习）_副本1"
+            "MAX（兑换演习卷）"
         ],
         "$__mpe_code": {
             "position": {
@@ -434,6 +410,30 @@
             "position": {
                 "x": 859,
                 "y": 348
+            }
+        }
+    },
+    "MAX（兑换演习卷）": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "MAX"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 5000,
+        "focus": "选择最大数量",
+        "next": [
+            "确认购买（演习）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1499,
+                "y": 355
             }
         }
     }
