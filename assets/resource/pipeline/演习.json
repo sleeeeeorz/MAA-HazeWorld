@@ -3,13 +3,13 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1796636268045,
+            "lastSyncTime": 1796691149193,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\MAA\\MAA-HazeWorld\\assets\\resource\\pipeline\\演习.json",
             "savedViewport": {
-                "x": 1404,
-                "y": 670,
+                "x": -1443,
+                "y": 836,
                 "zoom": 0.63
             },
             "filename": "演习",
@@ -42,8 +42,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3145,
-                "y": -523
+                "x": 3911,
+                "y": -1258
             }
         }
     },
@@ -61,26 +61,55 @@
         },
         "post_delay": 1000,
         "next": [
-            "MAX（演习）"
+            "是否中止代理作战"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2787,
-                "y": -472
+                "x": 2896,
+                "y": -1146
             }
         }
     },
     "代理作战-前点": {
-        "next": [
-            "代理作战"
-        ],
         "on_error": [
             "左上角返回"
         ],
+        "next": [
+            "代理剩余时间-保险"
+        ],
         "$__mpe_code": {
             "position": {
-                "x": 2489,
-                "y": -277
+                "x": 2283,
+                "y": -226
+            }
+        }
+    },
+    "代理剩余时间": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    579,
+                    23,
+                    124,
+                    28
+                ],
+                "expected": [
+                    "代理剩余时间"
+                ]
+            }
+        },
+        "post_delay": 1000,
+        "next": [
+            "左上角返回"
+        ],
+        "on_error": [
+            "先行通过"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": -1510,
+                "y": -509
             }
         }
     },
@@ -264,8 +293,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3457,
-                "y": -554
+                "x": 4357,
+                "y": -1208
             }
         }
     },
@@ -567,7 +596,7 @@
             }
         }
     },
-    "代理剩余时间": {
+    "代理剩余时间-保险": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -583,16 +612,56 @@
             }
         },
         "post_delay": 1000,
+        "on_error": [
+            "代理作战"
+        ],
         "next": [
             "左上角返回"
         ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2535,
+                "y": -904
+            }
+        }
+    },
+    "是否中止代理作战": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    330,
+                    295,
+                    617,
+                    39
+                ],
+                "expected": [
+                    "是否中止代理作战"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    358,
+                    401,
+                    230,
+                    48
+                ]
+            }
+        },
+        "post_delay": 3000,
         "on_error": [
-            "先行通过"
+            "MAX（演习）"
+        ],
+        "next": [
+            "左上角返回"
         ],
         "$__mpe_code": {
             "position": {
-                "x": -1496,
-                "y": -515
+                "x": 3212,
+                "y": -1122
             }
         }
     }
