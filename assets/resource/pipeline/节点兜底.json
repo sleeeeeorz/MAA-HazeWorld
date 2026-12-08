@@ -3,72 +3,72 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1794892075383,
+            "lastSyncTime": 1796692518697,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\MAA\\MAA-HazeWorld\\assets\\resource\\pipeline\\节点兜底.json",
             "savedViewport": {
-                "x": -833,
-                "y": 427,
-                "zoom": 1
+                "x": -791,
+                "y": 928,
+                "zoom": 0.79
             },
             "filename": "节点兜底",
-            "version": "v2.1.1"
+            "version": "v2.1.3"
         }
     },
     "$__mpe_external_任务_节点兜底": {
         "$__mpe_code": {
             "position": {
-                "x": 1280,
-                "y": -602
+                "x": 797,
+                "y": -600
             }
         }
     },
     "$__mpe_external_指挥室_节点兜底": {
         "$__mpe_code": {
             "position": {
-                "x": 1280,
-                "y": -1360
+                "x": 797,
+                "y": -924
             }
         }
     },
     "$__mpe_external_活动_节点兜底": {
         "$__mpe_code": {
             "position": {
-                "x": 3110,
-                "y": -536
+                "x": 3267,
+                "y": 499
             }
         }
     },
     "$__mpe_external_演习_节点兜底": {
         "$__mpe_code": {
             "position": {
-                "x": 2008,
-                "y": 124
+                "x": 1437,
+                "y": 759
             }
         }
     },
     "$__mpe_external_结束任务（活动）_节点兜底": {
         "$__mpe_code": {
             "position": {
-                "x": 3430,
-                "y": -750
+                "x": 3587,
+                "y": 285
             }
         }
     },
     "$__mpe_external_结束任务（演习）_节点兜底": {
         "$__mpe_code": {
             "position": {
-                "x": 1971,
-                "y": 412
+                "x": 1117,
+                "y": 544
             }
         }
     },
     "$__mpe_external_通行证_节点兜底": {
         "$__mpe_code": {
             "position": {
-                "x": 2800,
-                "y": -1360
+                "x": 2317,
+                "y": -924
             }
         }
     },
@@ -95,8 +95,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 960,
-                "y": -776
+                "x": 477,
+                "y": -774
             }
         }
     },
@@ -110,8 +110,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 0,
-                "y": -825
+                "x": -483,
+                "y": -823
             }
         }
     },
@@ -125,8 +125,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 320,
-                "y": -626
+                "x": -163,
+                "y": -624
             }
         }
     },
@@ -151,8 +151,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 640,
-                "y": -283
+                "x": 157,
+                "y": -281
             }
         }
     },
@@ -181,8 +181,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 640,
-                "y": -738
+                "x": 157,
+                "y": -736
             }
         }
     },
@@ -207,8 +207,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3110,
-                "y": -825
+                "x": 3267,
+                "y": 210
             }
         }
     },
@@ -221,8 +221,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2790,
-                "y": -781
+                "x": 2947,
+                "y": 254
             }
         }
     },
@@ -249,8 +249,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 960,
-                "y": -1379
+                "x": 477,
+                "y": -1250
             }
         }
     },
@@ -264,8 +264,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 0,
-                "y": -1355
+                "x": -483,
+                "y": -1096
             }
         }
     },
@@ -280,8 +280,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 320,
-                "y": -1184
+                "x": -163,
+                "y": -1361
             }
         }
     },
@@ -306,8 +306,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 640,
-                "y": -1268
+                "x": 157,
+                "y": -1274
             }
         }
     },
@@ -336,8 +336,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1280,
-                "y": -1220
+                "x": 797,
+                "y": -1379
             }
         }
     },
@@ -364,8 +364,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2470,
-                "y": -676
+                "x": 2627,
+                "y": 142
             }
         }
     },
@@ -379,8 +379,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1510,
-                "y": -652
+                "x": 1667,
+                "y": 58
             }
         }
     },
@@ -394,8 +394,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1830,
-                "y": -481
+                "x": 1987,
+                "y": 229
             }
         }
     },
@@ -420,8 +420,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2150,
-                "y": -565
+                "x": 2307,
+                "y": 145
             }
         }
     },
@@ -450,8 +450,122 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2790,
-                "y": -517
+                "x": 2307,
+                "y": 544
+            }
+        }
+    },
+    "活动2·主界面判断": {
+        "max_hit": 8,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "设置.png"
+                ],
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "post_delay": 5000,
+        "timeout": 5000,
+        "next": [
+            "活动2·体力检查-前点"
+        ],
+        "on_error": [
+            "活动2·返回"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1987,
+                "y": -739
+            }
+        }
+    },
+    "活动2·入口": {
+        "timeout": 5000,
+        "next": [
+            "活动2·主界面判断"
+        ],
+        "on_error": [
+            "活动2·入口-后点"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1027,
+                "y": -823
+            }
+        }
+    },
+    "活动2·入口-后点": {
+        "timeout": 5000,
+        "next": [
+            "活动2·小房子"
+        ],
+        "on_error": [
+            "活动2·返回"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1347,
+                "y": -652
+            }
+        }
+    },
+    "活动2·小房子": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "返回主界面.png"
+                ],
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 5000,
+        "next": [
+            "活动2·主界面判断"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1644,
+                "y": -935
+            }
+        }
+    },
+    "活动2·返回": {
+        "max_hit": 5,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "左上角返回.png"
+                ],
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 5000,
+        "next": [
+            "活动2·主界面判断"
+        ],
+        "on_error": [
+            "活动2·返回"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1649,
+                "y": -380
             }
         }
     },
@@ -484,8 +598,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 938,
-                "y": 169
+                "x": 477,
+                "y": 177
             }
         }
     },
@@ -499,8 +613,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 0,
-                "y": 229
+                "x": -483,
+                "y": 341
             }
         }
     },
@@ -514,8 +628,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 320,
-                "y": 400
+                "x": -163,
+                "y": 76
             }
         }
     },
@@ -540,8 +654,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 640,
-                "y": 316
+                "x": 157,
+                "y": 163
             }
         }
     },
@@ -570,8 +684,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1280,
-                "y": 364
+                "x": 797,
+                "y": 58
             }
         }
     },
@@ -592,8 +706,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1629,
-                "y": 7
+                "x": 1117,
+                "y": 684
             }
         }
     },
@@ -606,8 +720,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1270,
-                "y": 91
+                "x": 797,
+                "y": 513
             }
         }
     },
@@ -634,8 +748,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2480,
-                "y": -1379
+                "x": 1997,
+                "y": -1250
             }
         }
     },
@@ -649,8 +763,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1520,
-                "y": -1355
+                "x": 1037,
+                "y": -1096
             }
         }
     },
@@ -664,8 +778,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1840,
-                "y": -1184
+                "x": 1357,
+                "y": -1361
             }
         }
     },
@@ -690,8 +804,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2160,
-                "y": -1268
+                "x": 1677,
+                "y": -1274
             }
         }
     },
@@ -720,125 +834,16 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2800,
-                "y": -1220
+                "x": 2317,
+                "y": -1379
             }
         }
     },
-    "活动2·入口": {
-        "timeout": 5000,
-        "next": [
-            "活动2·主界面判断"
-        ],
-        "on_error": [
-            "活动2·入口-后点"
-        ],
+    "$__mpe_external_活动2·体力检查-前点_节点兜底": {
         "$__mpe_code": {
             "position": {
-                "x": 0,
-                "y": 0
-            }
-        }
-    },
-    "活动2·入口-后点": {
-        "recognition": {
-            "type": "DirectHit"
-        },
-        "timeout": 5000,
-        "next": [
-            "活动2·小房子"
-        ],
-        "on_error": [
-            "活动2·返回"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 0,
-                "y": 0
-            }
-        }
-    },
-    "活动2·小房子": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "返回主界面.png"
-                ],
-                "threshold": [
-                    0.9
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 5000,
-        "next": [
-            "活动2·主界面判断"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 0,
-                "y": 0
-            }
-        }
-    },
-    "活动2·主界面判断": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "设置.png"
-                ],
-                "threshold": [
-                    0.9
-                ]
-            }
-        },
-        "timeout": 5000,
-        "max_hit": 8,
-        "post_delay": 5000,
-        "next": [
-            "活动2·体力检查-前点"
-        ],
-        "on_error": [
-            "活动2·返回"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 0,
-                "y": 0
-            }
-        }
-    },
-    "活动2·返回": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "左上角返回.png"
-                ],
-                "threshold": [
-                    0.9
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "max_hit": 5,
-        "post_delay": 5000,
-        "next": [
-            "活动2·主界面判断"
-        ],
-        "on_error": [
-            "活动2·返回"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 0,
-                "y": 0
+                "x": 2307,
+                "y": -565
             }
         }
     }

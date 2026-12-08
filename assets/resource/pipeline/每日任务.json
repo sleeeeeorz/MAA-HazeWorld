@@ -3,17 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1792958832566,
+            "lastSyncTime": 1796692430007,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\MAA\\MAA-HazeWorld\\assets\\resource\\pipeline\\每日任务.json",
             "savedViewport": {
-                "x": 109,
-                "y": 215,
-                "zoom": 0.5
+                "x": -2238,
+                "y": 117,
+                "zoom": 0.79
             },
             "filename": "每日任务",
-            "version": "v2.1.0"
+            "version": "v2.1.3"
         }
     },
     "1每日任务": {
@@ -472,52 +472,6 @@
             }
         }
     },
-    "获得资源（任务）": {
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    202,
-                    35,
-                    1,
-                    1
-                ]
-            }
-        },
-        "post_delay": 1000,
-        "next": [
-            "可领取-100（day）"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 960,
-                "y": 465
-            }
-        }
-    },
-    "获得资源（任务·每日完成）": {
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    202,
-                    35,
-                    1,
-                    1
-                ]
-            }
-        },
-        "post_delay": 3000,
-        "next": [
-            "换到每周任务"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1600,
-                "y": 458
-            }
-        }
-    },
     "获得资源（任务·每周90）": {
         "action": {
             "type": "Click",
@@ -536,6 +490,28 @@
         "$__mpe_code": {
             "position": {
                 "x": 1600,
+                "y": 859
+            }
+        }
+    },
+    "获得资源（任务·每周入口）": {
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    202,
+                    35,
+                    1,
+                    1
+                ]
+            }
+        },
+        "next": [
+            "可领取-90（week）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 960,
                 "y": 859
             }
         }
@@ -560,6 +536,29 @@
             "position": {
                 "x": 2240,
                 "y": 828
+            }
+        }
+    },
+    "获得资源（任务·每日完成）": {
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    202,
+                    35,
+                    1,
+                    1
+                ]
+            }
+        },
+        "post_delay": 3000,
+        "next": [
+            "换到每周任务"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1600,
+                "y": 458
             }
         }
     },
@@ -607,50 +606,6 @@
             }
         }
     },
-    "获得资源（任务·每月完成）": {
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    202,
-                    35,
-                    1,
-                    1
-                ]
-            }
-        },
-        "next": [
-            "返回左上角（任务）"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 2880,
-                "y": 89
-            }
-        }
-    },
-    "获得资源（任务·每周入口）": {
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    202,
-                    35,
-                    1,
-                    1
-                ]
-            }
-        },
-        "next": [
-            "可领取-90（week）"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 960,
-                "y": 859
-            }
-        }
-    },
     "获得资源（任务·每月入口）": {
         "action": {
             "type": "Click",
@@ -674,6 +629,51 @@
             }
         }
     },
+    "获得资源（任务·每月完成）": {
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    202,
+                    35,
+                    1,
+                    1
+                ]
+            }
+        },
+        "next": [
+            "返回左上角（任务）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2880,
+                "y": 89
+            }
+        }
+    },
+    "获得资源（任务）": {
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    202,
+                    35,
+                    1,
+                    1
+                ]
+            }
+        },
+        "post_delay": 1000,
+        "next": [
+            "可领取-100（day）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 960,
+                "y": 465
+            }
+        }
+    },
     "返回左上角（任务）": {
         "recognition": {
             "type": "TemplateMatch",
@@ -691,14 +691,14 @@
             "[JumpBack]多次点击（任务）",
             "确认返回（任务）"
         ],
+        "on_error": [
+            "结束任务（每日任务）"
+        ],
         "$__mpe_code": {
             "position": {
                 "x": 3200,
                 "y": 29
             }
-        },
-        "on_error": [
-            "结束任务（每日任务）"
-        ]
+        }
     }
 }
