@@ -469,3 +469,6 @@ tools/icon/rcedit.exe
 
 # 本地 Agent 规则，不进仓库
 AGENTS.md
+
+# temp release scripts (delete after use)
+_*.ps1
