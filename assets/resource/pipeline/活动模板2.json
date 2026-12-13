@@ -3,50 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1797090644248,
+            "lastSyncTime": 1797090836657,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\MAA\\MAA-HazeWorld\\assets\\resource\\pipeline\\活动模板2.json",
             "savedViewport": {
-                "x": -2728,
-                "y": 47,
-                "zoom": 1.26
+                "x": -1911,
+                "y": -81,
+                "zoom": 1
             },
             "filename": "活动模板2",
             "version": "v2.1.3"
-        }
-    },
-    "联合讨伐-取消": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    587,
-                    131,
-                    108,
-                    31
-                ],
-                "expected": [
-                    "联合讨伐"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    464,
-                    534,
-                    63,
-                    28
-                ]
-            }
-        },
-        "$__mpe_code": {
-            "position": {
-                "x": 2577,
-                "y": 49
-            }
         }
     },
     "活动2·MAX": {
@@ -493,7 +460,7 @@
                     34
                 ],
                 "expected": [
-                    "确认1"
+                    "确认"
                 ]
             }
         },
@@ -809,6 +776,39 @@
             "position": {
                 "x": 3840,
                 "y": 388
+            }
+        }
+    },
+    "联合讨伐-取消": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    587,
+                    131,
+                    108,
+                    31
+                ],
+                "expected": [
+                    "联合讨伐"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    464,
+                    534,
+                    63,
+                    28
+                ]
+            }
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 2577,
+                "y": 49
             }
         }
     }

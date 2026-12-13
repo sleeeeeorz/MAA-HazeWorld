@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import time
 from pathlib import Path
 from typing import Any
 
@@ -602,6 +603,10 @@ class ReadEnergy(CustomRecognition):
         return CustomRecognition.AnalyzeResult(box=(0, 0, 0, 0), detail="read energy")
 
 
+# 体力日志去重：相同 (体力, 阈值) 在窗口期内只打印一次，避免 20 秒空转刷屏
+_energy_ok_log: tuple[tuple[int, int], float] | None = None
+_ENERGY_LOG_WINDOW = 10.0
+
 @AgentServer.custom_recognition("energy_below")
 class EnergyBelow(CustomRecognition):
     """体力低于阈值时命中（用于跳过活动扫荡）。"""
@@ -642,5 +647,14 @@ class EnergyBelow(CustomRecognition):
             return CustomRecognition.AnalyzeResult(
                 box=(0, 0, 0, 0), detail="体力识别失败，按不足处理"
             )
-        print(f"[energy] 当前体力 {current}，可以扫荡")
+        global _energy_ok_log
+        key = (current, limit)
+        now = time.monotonic()
+        if (
+            _energy_ok_log is None
+            or _energy_ok_log[0] != key
+            or now - _energy_ok_log[1] > _ENERGY_LOG_WINDOW
+        ):
+            print(f"[energy] 当前体力 {current}，可以扫荡")
+            _energy_ok_log = (key, now)
         return CustomRecognition.AnalyzeResult(box=None, detail=f"体力 {current}")
