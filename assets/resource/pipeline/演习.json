@@ -203,7 +203,10 @@
     },
     "先行通过": {
         "next": [
-            "补充演习卷"
+            "补卷检查"
+        ],
+        "on_error": [
+            "券检查（演习）-前点"
         ],
         "$__mpe_code": {
             "position": {
@@ -212,6 +215,53 @@
             }
         },
         "timeout": 5000
+    },
+    "补卷检查": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "supply_pending"
+            }
+        },
+        "timeout": 5000,
+        "next": [
+            "补充演习卷"
+        ],
+        "on_error": [
+            "券检查（演习）-前点"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": -1776,
+                "y": -1000
+            }
+        }
+    },
+    "券检查-0（演习）": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1085,
+                    15,
+                    165,
+                    45
+                ],
+                "expected": [
+                    "(^|\\D)0/"
+                ]
+            }
+        },
+        "timeout": 5000,
+        "next": [
+            "结束任务（演习）"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 271,
+                "y": -1600
+            }
+        }
     },
     "券检查（演习）": {
         "recognition": {
@@ -242,6 +292,7 @@
     },
     "券检查（演习）-前点": {
         "next": [
+            "券检查-0（演习）",
             "券检查（演习）"
         ],
         "on_error": [
@@ -511,12 +562,29 @@
         },
         "post_delay": 5000,
         "next": [
-            "券检查（演习）-前点"
+            "标记补卷完成"
         ],
         "$__mpe_code": {
             "position": {
                 "x": -423,
                 "y": -820
+            }
+        }
+    },
+    "标记补卷完成": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "mark_supply_done"
+            }
+        },
+        "next": [
+            "券检查（演习）-前点"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": -423,
+                "y": -1000
             }
         }
     },

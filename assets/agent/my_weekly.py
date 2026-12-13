@@ -369,6 +369,91 @@ class MarkWeeklyDone(CustomAction):
         return True
 
 
+# ===== 补卷（演习券）状态 =====
+# 状态键固定，存最近补卷日期与"本周跳过补卷"标记：
+#     {"supply_paper": {"dates": ["2026-12-13"], "skip_week": "2026-12-07"}}
+# 规则：
+#   - 每次补卷成功（点到演习卷补充-确认）由 mark_supply_done 记录当天日期；
+#   - supply_pending 判断今天该不该补：本周已跳过 → 不补；
+#     最近两个自然日都没有补卷记录 → 标记本周跳过、不补；否则该补。
+SUPPLY_STATE_KEY = "supply_paper"
+SUPPLY_KEEP_DAYS = 7
+
+
+def _supply_entry(state: dict) -> dict:
+    entry = state.setdefault(SUPPLY_STATE_KEY, {})
+    entry.setdefault("dates", [])
+    entry.setdefault("skip_week", "")
+    return entry
+
+
+@AgentServer.custom_recognition("supply_pending")
+class SupplyPending(CustomRecognition):
+    """命中 = 今天该补演习券；不命中 = 本周已跳过补卷。"""
+
+    def analyze(
+        self,
+        context: Context,
+        argv: CustomRecognition.AnalyzeArg,
+    ) -> CustomRecognition.AnalyzeResult:
+        state = _load_state()
+        entry = _supply_entry(state)
+        today = dt.date.today()
+        current_week = week_key(today)
+
+        # 每周一刷新：新的一周重新判定，清掉上周的跳过标记，直接补一次
+        if today.weekday() == 0:
+            if entry.get("skip_week"):
+                entry["skip_week"] = ""
+                _save_state(state)
+            print("[supply] 周一刷新，今天补卷")
+            return CustomRecognition.AnalyzeResult(box=(0, 0, 0, 0), detail="周一刷新补卷")
+
+        if entry.get("skip_week") == current_week:
+            print(f"[supply] 本周（{current_week}）已跳过补卷，直接跑演习")
+            return CustomRecognition.AnalyzeResult(box=None, detail="本周已跳过补卷")
+
+        dates = set(entry.get("dates") or [])
+        if not dates:
+            print("[supply] 首次运行，今天先补卷")
+            return CustomRecognition.AnalyzeResult(box=(0, 0, 0, 0), detail="首次补卷")
+        yesterday = (today - dt.timedelta(days=1)).isoformat()
+        before_yesterday = (today - dt.timedelta(days=2)).isoformat()
+        if yesterday not in dates and before_yesterday not in dates:
+            entry["skip_week"] = current_week
+            _save_state(state)
+            print(
+                f"[supply] 连续两天（{before_yesterday}、{yesterday}）未补卷，"
+                f"本周（{current_week}）跳过补卷"
+            )
+            return CustomRecognition.AnalyzeResult(
+                box=None, detail="连续两天未补卷，本周跳过"
+            )
+
+        recent = sorted(dates)[-3:]
+        print(f"[supply] 今天需要补卷（最近记录：{recent if recent else '无'}）")
+        return CustomRecognition.AnalyzeResult(box=(0, 0, 0, 0), detail="今天需要补卷")
+
+
+@AgentServer.custom_action("mark_supply_done")
+class MarkSupplyDone(CustomAction):
+    """补卷成功（点到演习卷补充-确认）后记录当天日期，并清掉本周跳过标记。"""
+
+    def run(self, context: Context, argv: CustomAction.RunArg) -> bool:
+        state = _load_state()
+        entry = _supply_entry(state)
+        today = dt.date.today().isoformat()
+        dates = entry.get("dates") or []
+        if today not in dates:
+            dates.append(today)
+        entry["dates"] = sorted(set(dates))[-SUPPLY_KEEP_DAYS:]
+        entry["skip_week"] = ""
+        entry["at"] = dt.datetime.now().isoformat(timespec="seconds")
+        _save_state(state)
+        print(f"[supply] 已记录补卷成功：{today}")
+        return True
+
+
 ACTIVITY_FILE = ROOT / "data" / "activity.json"
 
 
