@@ -3,17 +3,25 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1794249059186,
+            "lastSyncTime": 1797663474865,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\MAA\\MAA-HazeWorld\\assets\\resource\\pipeline\\每日日常准备_好友点赞.json",
             "savedViewport": {
-                "x": 644,
-                "y": 377,
-                "zoom": 0.2
+                "x": -1044,
+                "y": 94,
+                "zoom": 0.99
             },
             "filename": "每日日常准备_好友点赞",
-            "version": "v2.1.1"
+            "version": "v2.2.0"
+        }
+    },
+    "$__mpe_external_签到-入口_每日日常准备_好友点赞": {
+        "$__mpe_code": {
+            "position": {
+                "x": 2504,
+                "y": 560
+            }
         }
     },
     "一键点赞": {
@@ -35,63 +43,16 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
-            "好友-返回"
+            "返回（好友）"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 944,
                 "y": 351
             }
-        },
-        "timeout": 5000
-    },
-    "多次点击（好友）": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "眼睛.png"
-                ],
-                "threshold": [
-                    0.95
-                ]
-            }
-        },
-        "next": [
-            "点返回按钮（好友）"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1584,
-                "y": 126
-            }
         }
-    },
-    "好友-返回": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "左上角返回.png"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 5000,
-        "next": [
-            "[JumpBack]多次点击（好友）",
-            "确认返回（好友）"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1264,
-                "y": 393
-            }
-        },
-        "timeout": 5000
     },
     "好友-重定向": {
         "action": {
@@ -103,17 +64,17 @@
                 }
             }
         },
+        "post_delay": 5000,
         "focus": "好友点赞段结束",
         "next": [
             "签到-入口"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1904,
-                "y": 464
+                "x": 2176,
+                "y": 418
             }
-        },
-        "post_delay": 5000
+        }
     },
     "好友列表": {
         "recognition": {
@@ -141,20 +102,20 @@
                 ]
             }
         },
+        "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "一键点赞"
         ],
         "on_error": [
-            "好友-返回"
+            "返回（好友）"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 624,
                 "y": 367
             }
-        },
-        "post_delay": 5000,
-        "timeout": 5000
+        }
     },
     "好友段": {
         "recognition": {
@@ -178,19 +139,19 @@
         }
     },
     "好友点赞": {
+        "timeout": 5000,
         "next": [
             "新建节点49"
         ],
         "on_error": [
-            "好友-返回"
+            "返回（好友）"
         ],
         "$__mpe_code": {
             "position": {
                 "x": -16,
                 "y": 526
             }
-        },
-        "timeout": 5000
+        }
     },
     "新建节点49": {
         "recognition": {
@@ -219,40 +180,19 @@
             }
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "好友列表"
         ],
         "on_error": [
-            "好友-返回"
+            "返回（好友）"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 304,
                 "y": 283
             }
-        },
-        "timeout": 5000
-    },
-    "点返回按钮（好友）": {
-        "pre_delay": 1000,
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    40,
-                    22,
-                    44,
-                    28
-                ]
-            }
-        },
-        "$__mpe_code": {
-            "position": {
-                "x": 1904,
-                "y": 156
-            }
-        },
-        "post_delay": 5000
+        }
     },
     "确认返回（好友）": {
         "recognition": {
@@ -271,8 +211,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1584,
-                "y": 467
+                "x": 1903,
+                "y": 413
             }
         }
     },
@@ -288,11 +228,60 @@
             }
         }
     },
-    "$__mpe_external_签到-入口_每日日常准备_好友点赞": {
+    "返回（好友）": {
+        "max_hit": 3,
+        "action": {
+            "type": "ClickKey",
+            "param": {
+                "key": 4
+            }
+        },
+        "timeout": 1000,
+        "on_error": [
+            "返回（好友）"
+        ],
+        "next": [
+            "[JumpBack]兜底（好友）",
+            "确认返回（好友）"
+        ],
         "$__mpe_code": {
             "position": {
-                "x": 2224,
-                "y": 568
+                "x": 1264,
+                "y": 393
+            }
+        }
+    },
+    "兜底（好友）": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    557,
+                    311,
+                    165,
+                    41
+                ],
+                "expected": [
+                    "是否退出游戏?"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    684,
+                    440,
+                    96,
+                    31
+                ]
+            }
+        },
+        "post_delay": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 1655,
+                "y": 73
             }
         }
     }

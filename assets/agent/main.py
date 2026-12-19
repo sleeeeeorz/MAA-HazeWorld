@@ -16,6 +16,7 @@ _PROJECT_ROOT = (
 sys.path.insert(0, str(_AGENT_DIR))
 
 import my_action  # noqa: E402,F401  # 导入即注册
+import my_course  # noqa: E402,F401
 import my_reco  # noqa: E402,F401
 import my_weekly  # noqa: E402,F401
 

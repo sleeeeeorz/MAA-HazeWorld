@@ -3,17 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1796692430007,
+            "lastSyncTime": 1797657759332,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\MAA\\MAA-HazeWorld\\assets\\resource\\pipeline\\每日任务.json",
             "savedViewport": {
-                "x": -2238,
-                "y": 117,
+                "x": -2211,
+                "y": 192,
                 "zoom": 0.79
             },
             "filename": "每日任务",
-            "version": "v2.1.3"
+            "version": "v2.2.0"
         }
     },
     "1每日任务": {
@@ -206,6 +206,7 @@
             }
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "[JumpBack]1每日任务",
             "[JumpBack]2每周任务",
@@ -216,8 +217,7 @@
                 "x": 0,
                 "y": 413
             }
-        },
-        "timeout": 5000
+        }
     },
     "可领取-100（day）": {
         "action": {
@@ -357,28 +357,6 @@
             }
         }
     },
-    "多次点击（任务）": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "眼睛.png"
-                ],
-                "threshold": [
-                    0.95
-                ]
-            }
-        },
-        "next": [
-            "点关闭按钮（任务）"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 3871,
-                "y": -33
-            }
-        }
-    },
     "换到每周任务": {
         "action": {
             "type": "Click",
@@ -419,26 +397,6 @@
             }
         }
     },
-    "点关闭按钮（任务）": {
-        "pre_delay": 1000,
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    40,
-                    22,
-                    44,
-                    28
-                ]
-            }
-        },
-        "$__mpe_code": {
-            "position": {
-                "x": 4169,
-                "y": 14
-            }
-        }
-    },
     "确认返回（任务）": {
         "recognition": {
             "type": "TemplateMatch",
@@ -456,8 +414,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3799,
-                "y": 390
+                "x": 3687,
+                "y": -11
             }
         }
     },
@@ -468,8 +426,8 @@
         "post_delay": 5000,
         "$__mpe_code": {
             "position": {
-                "x": 4299,
-                "y": 433
+                "x": 4139,
+                "y": 50
             }
         }
     },
@@ -642,16 +600,16 @@
                 ]
             }
         },
+        "timeout": 5000,
         "next": [
-            "返回左上角（任务）"
+            "返回（任务）"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 2880,
                 "y": 89
             }
-        },
-        "timeout": 5000
+        }
     },
     "获得资源（任务）": {
         "action": {
@@ -676,25 +634,16 @@
             }
         }
     },
-    "返回左上角（任务）": {
-        "recognition": {
-            "type": "TemplateMatch",
+    "返回（任务）": {
+        "action": {
+            "type": "ClickKey",
             "param": {
-                "template": [
-                    "左上角返回.png"
-                ]
+                "key": 4
             }
         },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 5000,
         "next": [
-            "[JumpBack]多次点击（任务）",
+            "兜底（任务）",
             "确认返回（任务）"
-        ],
-        "on_error": [
-            "结束任务（每日任务）"
         ],
         "$__mpe_code": {
             "position": {
@@ -702,6 +651,41 @@
                 "y": 29
             }
         },
-        "timeout": 5000
+        "max_hit": 3,
+        "on_error": [
+            "返回（任务）"
+        ],
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "timeout": 1000
+    },
+    "兜底（任务）": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    557,
+                    311,
+                    165,
+                    41
+                ],
+                "expected": [
+                    "是否退出游戏?"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    684,
+                    440,
+                    96,
+                    31
+                ]
+            }
+        },
+        "post_delay": 2000
     }
 }

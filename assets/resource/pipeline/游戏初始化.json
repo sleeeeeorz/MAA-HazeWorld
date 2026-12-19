@@ -58,7 +58,7 @@
         "timeout": 2000
     },
     "下载资源监控": {
-        "max_hit": 30,
+        "max_hit": 60,
         "recognition": {
             "type": "OCR",
             "param": {
@@ -70,6 +70,7 @@
         "post_delay": 20000,
         "next": [
             "下载资源监控",
+            "[JumpBack]TOUCH TO START",
             "[JumpBack]维护公告",
             "[JumpBack]启动-公告判断"
         ],
@@ -79,7 +80,7 @@
                 "y": 196
             }
         },
-        "timeout": 3000
+        "timeout": 15000
     },
     "停止脚本（启动失败）": {
         "action": {
@@ -123,6 +124,16 @@
                     "活动公告.png"
                 ]
             }
+        },
+        "pre_wait_freezes": {
+            "time": 800,
+            "target": [
+                380,
+                45,
+                320,
+                55
+            ],
+            "timeout": 10000
         },
         "action": {
             "type": "Click",
@@ -201,7 +212,7 @@
         }
     },
     "拉起游戏": {
-        "max_hit": 2,
+        "max_hit": 4,
         "action": {
             "type": "StartApp",
             "param": {

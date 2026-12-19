@@ -6,7 +6,7 @@
     "license": "MIT",
     "welcome": "欢迎使用 MAA-HazeWorld（苍雾世界自动化）！\n\n使用步骤：\n1. 先勾选「游戏初始化」，把游戏拉起来\n2. 按需勾选其他任务，点开始运行\n\n任务说明：\n- 每日日常准备：签到、邮箱、商城礼包、好友点赞、每周演习兑换，各段在齿轮里单独开关\n- 每日演习：北京时间 每日 2:00~6:00、周日 23:00~周一 10:00 自动跳过；补充演习卷可单独关\n- 主线扫荡：异兽清剿 / 核心制造 / 队员特训 / 装甲进阶 四选一\n- 活动扫荡：活动结束后自动跳过；扫完想抽卡就打开「活动抽卡」\n- 每月兑换商店（测试版）：荣誉凭证按周、兑换商店按月记录，已兑换自动跳过\n\n所有开关都在任务右侧的齿轮里。",
     "github": "https://github.com/sleeeeeorz/MAA-HazeWorld",
-    "version": "1.2.12",
+    "version": "1.2.13",
     // Mirror酱为第三方分发服务，新项目默认关闭
     // 若有需要请联系 Mirror 酱 开通，直接自行开启是无法使用的
     // "mirrorchyan_rid": "MaaXXX",
@@ -76,7 +76,7 @@
             "name": "资源",
             "entry": "主线-入口",
             "label": "主线扫荡",
-            "description": "异兽清剿、核心制造、队员特训、装甲进阶\n四项里选一个执行，每组支线再选一个",
+            "description": "常驻开放：异兽清剿、装甲进阶\n\n核心制造：\n  生命核心 周一三四六      攻击核心 周二三五七\n  装甲核心 周一二四六      暴击核心 周二三五七\n  爆发核心 周一四六七      机动核心 周一四六七\n\n队员特训：\n  防卫觉醒 周一三五七      攻击觉醒 周二四六七\n  火力觉醒 周一三五七      支援觉醒 周二四六七",
             "group": [],
             "option": [
                 "资源项目"
@@ -132,15 +132,42 @@
             "label": "日常",
             "description": "每日签到、演习、指挥室、资源、通行证、任务（不含活动）",
             "task": [
-                { "name": "游戏初始化", "enabled": true },
-                { "name": "每日签到", "enabled": true },
-                { "name": "演习", "enabled": true },
-                { "name": "指挥室", "enabled": true },
-                { "name": "资源", "enabled": true },
-                { "name": "活动", "enabled": false },
-                { "name": "通行证", "enabled": true },
-                { "name": "任务", "enabled": true },
-                { "name": "关闭游戏", "enabled": false }
+                {
+                    "name": "游戏初始化",
+                    "enabled": true
+                },
+                {
+                    "name": "每日签到",
+                    "enabled": true
+                },
+                {
+                    "name": "演习",
+                    "enabled": true
+                },
+                {
+                    "name": "指挥室",
+                    "enabled": true
+                },
+                {
+                    "name": "资源",
+                    "enabled": true
+                },
+                {
+                    "name": "活动",
+                    "enabled": false
+                },
+                {
+                    "name": "通行证",
+                    "enabled": true
+                },
+                {
+                    "name": "任务",
+                    "enabled": true
+                },
+                {
+                    "name": "关闭游戏",
+                    "enabled": false
+                }
             ]
         },
         {
@@ -148,15 +175,42 @@
             "label": "活动",
             "description": "游戏初始化 + 当期活动（不含资源等日常任务）",
             "task": [
-                { "name": "游戏初始化", "enabled": true },
-                { "name": "每日签到", "enabled": false },
-                { "name": "演习", "enabled": false },
-                { "name": "指挥室", "enabled": false },
-                { "name": "资源", "enabled": false },
-                { "name": "活动", "enabled": true },
-                { "name": "通行证", "enabled": false },
-                { "name": "任务", "enabled": false },
-                { "name": "关闭游戏", "enabled": false }
+                {
+                    "name": "游戏初始化",
+                    "enabled": true
+                },
+                {
+                    "name": "每日签到",
+                    "enabled": false
+                },
+                {
+                    "name": "演习",
+                    "enabled": false
+                },
+                {
+                    "name": "指挥室",
+                    "enabled": false
+                },
+                {
+                    "name": "资源",
+                    "enabled": false
+                },
+                {
+                    "name": "活动",
+                    "enabled": true
+                },
+                {
+                    "name": "通行证",
+                    "enabled": false
+                },
+                {
+                    "name": "任务",
+                    "enabled": false
+                },
+                {
+                    "name": "关闭游戏",
+                    "enabled": false
+                }
             ]
         }
     ],
@@ -203,7 +257,15 @@
                                 "type": "Custom",
                                 "param": {
                                     "custom_recognition": "energy_below",
-                                    "custom_recognition_param": { "limit": 5, "roi": [600, 25, 240, 90] }
+                                    "custom_recognition_param": {
+                                        "limit": 5,
+                                        "roi": [
+                                            600,
+                                            25,
+                                            240,
+                                            90
+                                        ]
+                                    }
                                 }
                             }
                         }
@@ -223,7 +285,15 @@
                                 "type": "Custom",
                                 "param": {
                                     "custom_recognition": "energy_below",
-                                    "custom_recognition_param": { "limit": 10, "roi": [600, 25, 240, 90] }
+                                    "custom_recognition_param": {
+                                        "limit": 10,
+                                        "roi": [
+                                            600,
+                                            25,
+                                            240,
+                                            90
+                                        ]
+                                    }
                                 }
                             }
                         }
@@ -243,7 +313,15 @@
                                 "type": "Custom",
                                 "param": {
                                     "custom_recognition": "energy_below",
-                                    "custom_recognition_param": { "limit": 15, "roi": [600, 25, 240, 90] }
+                                    "custom_recognition_param": {
+                                        "limit": 15,
+                                        "roi": [
+                                            600,
+                                            25,
+                                            240,
+                                            90
+                                        ]
+                                    }
                                 }
                             }
                         }
@@ -263,7 +341,15 @@
                                 "type": "Custom",
                                 "param": {
                                     "custom_recognition": "energy_below",
-                                    "custom_recognition_param": { "limit": 20, "roi": [600, 25, 240, 90] }
+                                    "custom_recognition_param": {
+                                        "limit": 20,
+                                        "roi": [
+                                            600,
+                                            25,
+                                            240,
+                                            90
+                                        ]
+                                    }
                                 }
                             }
                         }
@@ -283,7 +369,15 @@
                                 "type": "Custom",
                                 "param": {
                                     "custom_recognition": "energy_below",
-                                    "custom_recognition_param": { "limit": 25, "roi": [600, 25, 240, 90] }
+                                    "custom_recognition_param": {
+                                        "limit": 25,
+                                        "roi": [
+                                            600,
+                                            25,
+                                            240,
+                                            90
+                                        ]
+                                    }
                                 }
                             }
                         }
@@ -299,27 +393,45 @@
                     "name": "4小时",
                     "label": "4小时",
                     "pipeline_override": {
-                        "4h-1": { "enabled": true },
-                        "8h-1": { "enabled": false },
-                        "12h-1": { "enabled": false }
+                        "4h-1": {
+                            "enabled": true
+                        },
+                        "8h-1": {
+                            "enabled": false
+                        },
+                        "12h-1": {
+                            "enabled": false
+                        }
                     }
                 },
                 {
                     "name": "8小时",
                     "label": "8小时",
                     "pipeline_override": {
-                        "4h-1": { "enabled": false },
-                        "8h-1": { "enabled": true },
-                        "12h-1": { "enabled": false }
+                        "4h-1": {
+                            "enabled": false
+                        },
+                        "8h-1": {
+                            "enabled": true
+                        },
+                        "12h-1": {
+                            "enabled": false
+                        }
                     }
                 },
                 {
                     "name": "12小时",
                     "label": "12小时",
                     "pipeline_override": {
-                        "4h-1": { "enabled": false },
-                        "8h-1": { "enabled": false },
-                        "12h-1": { "enabled": true }
+                        "4h-1": {
+                            "enabled": false
+                        },
+                        "8h-1": {
+                            "enabled": false
+                        },
+                        "12h-1": {
+                            "enabled": true
+                        }
                     }
                 }
             ]
@@ -332,46 +444,126 @@
                     "name": "新人驾驶员培养协助",
                     "label": "新人驾驶员培养协助",
                     "pipeline_override": {
-                        "选队伍1": { "recognition": { "param": { "expected": ["培养协助"] } } },
-                        "检查队伍": { "recognition": { "param": { "team1": "新人驾驶员培养协助" } } }
+                        "选队伍1": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "培养协助"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team1": "新人驾驶员培养协助"
+                                }
+                            }
+                        }
                     },
-                    "option": ["队伍2-无培养协助"]
+                    "option": [
+                        "队伍2-无培养协助"
+                    ]
                 },
                 {
                     "name": "新人驾驶员培养协助-防卫",
                     "label": "新人驾驶员培养协助-防卫",
                     "pipeline_override": {
-                        "选队伍1": { "recognition": { "param": { "expected": ["防卫"] } } },
-                        "检查队伍": { "recognition": { "param": { "team1": "新人驾驶员培养协助-防卫" } } }
+                        "选队伍1": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "防卫"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team1": "新人驾驶员培养协助-防卫"
+                                }
+                            }
+                        }
                     },
-                    "option": ["队伍2-无防卫"]
+                    "option": [
+                        "队伍2-无防卫"
+                    ]
                 },
                 {
                     "name": "新人驾驶员培养协助-攻击",
                     "label": "新人驾驶员培养协助-攻击",
                     "pipeline_override": {
-                        "选队伍1": { "recognition": { "param": { "expected": ["攻击"] } } },
-                        "检查队伍": { "recognition": { "param": { "team1": "新人驾驶员培养协助-攻击" } } }
+                        "选队伍1": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "攻击"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team1": "新人驾驶员培养协助-攻击"
+                                }
+                            }
+                        }
                     },
-                    "option": ["队伍2-无攻击"]
+                    "option": [
+                        "队伍2-无攻击"
+                    ]
                 },
                 {
                     "name": "新人驾驶员培养协助-火力",
                     "label": "新人驾驶员培养协助-火力",
                     "pipeline_override": {
-                        "选队伍1": { "recognition": { "param": { "expected": ["火力"] } } },
-                        "检查队伍": { "recognition": { "param": { "team1": "新人驾驶员培养协助-火力" } } }
+                        "选队伍1": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "火力"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team1": "新人驾驶员培养协助-火力"
+                                }
+                            }
+                        }
                     },
-                    "option": ["队伍2-无火力"]
+                    "option": [
+                        "队伍2-无火力"
+                    ]
                 },
                 {
                     "name": "新人驾驶员培养协助-支援",
                     "label": "新人驾驶员培养协助-支援",
                     "pipeline_override": {
-                        "选队伍1": { "recognition": { "param": { "expected": ["支援"] } } },
-                        "检查队伍": { "recognition": { "param": { "team1": "新人驾驶员培养协助-支援" } } }
+                        "选队伍1": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "支援"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team1": "新人驾驶员培养协助-支援"
+                                }
+                            }
+                        }
                     },
-                    "option": ["队伍2-无支援"]
+                    "option": [
+                        "队伍2-无支援"
+                    ]
                 }
             ]
         },
@@ -383,32 +575,88 @@
                     "name": "新人驾驶员培养协助-防卫",
                     "label": "新人驾驶员培养协助-防卫",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["防卫"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助-防卫" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "防卫"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助-防卫"
+                                }
+                            }
+                        }
                     }
                 },
                 {
                     "name": "新人驾驶员培养协助-攻击",
                     "label": "新人驾驶员培养协助-攻击",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["攻击"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助-攻击" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "攻击"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助-攻击"
+                                }
+                            }
+                        }
                     }
                 },
                 {
                     "name": "新人驾驶员培养协助-火力",
                     "label": "新人驾驶员培养协助-火力",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["火力"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助-火力" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "火力"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助-火力"
+                                }
+                            }
+                        }
                     }
                 },
                 {
                     "name": "新人驾驶员培养协助-支援",
                     "label": "新人驾驶员培养协助-支援",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["支援"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助-支援" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "支援"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助-支援"
+                                }
+                            }
+                        }
                     }
                 }
             ]
@@ -421,32 +669,88 @@
                     "name": "新人驾驶员培养协助",
                     "label": "新人驾驶员培养协助",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["培养协助"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "培养协助"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助"
+                                }
+                            }
+                        }
                     }
                 },
                 {
                     "name": "新人驾驶员培养协助-攻击",
                     "label": "新人驾驶员培养协助-攻击",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["攻击"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助-攻击" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "攻击"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助-攻击"
+                                }
+                            }
+                        }
                     }
                 },
                 {
                     "name": "新人驾驶员培养协助-火力",
                     "label": "新人驾驶员培养协助-火力",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["火力"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助-火力" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "火力"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助-火力"
+                                }
+                            }
+                        }
                     }
                 },
                 {
                     "name": "新人驾驶员培养协助-支援",
                     "label": "新人驾驶员培养协助-支援",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["支援"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助-支援" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "支援"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助-支援"
+                                }
+                            }
+                        }
                     }
                 }
             ]
@@ -459,32 +763,88 @@
                     "name": "新人驾驶员培养协助",
                     "label": "新人驾驶员培养协助",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["培养协助"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "培养协助"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助"
+                                }
+                            }
+                        }
                     }
                 },
                 {
                     "name": "新人驾驶员培养协助-防卫",
                     "label": "新人驾驶员培养协助-防卫",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["防卫"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助-防卫" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "防卫"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助-防卫"
+                                }
+                            }
+                        }
                     }
                 },
                 {
                     "name": "新人驾驶员培养协助-火力",
                     "label": "新人驾驶员培养协助-火力",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["火力"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助-火力" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "火力"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助-火力"
+                                }
+                            }
+                        }
                     }
                 },
                 {
                     "name": "新人驾驶员培养协助-支援",
                     "label": "新人驾驶员培养协助-支援",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["支援"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助-支援" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "支援"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助-支援"
+                                }
+                            }
+                        }
                     }
                 }
             ]
@@ -497,32 +857,88 @@
                     "name": "新人驾驶员培养协助",
                     "label": "新人驾驶员培养协助",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["培养协助"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "培养协助"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助"
+                                }
+                            }
+                        }
                     }
                 },
                 {
                     "name": "新人驾驶员培养协助-防卫",
                     "label": "新人驾驶员培养协助-防卫",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["防卫"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助-防卫" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "防卫"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助-防卫"
+                                }
+                            }
+                        }
                     }
                 },
                 {
                     "name": "新人驾驶员培养协助-攻击",
                     "label": "新人驾驶员培养协助-攻击",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["攻击"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助-攻击" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "攻击"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助-攻击"
+                                }
+                            }
+                        }
                     }
                 },
                 {
                     "name": "新人驾驶员培养协助-支援",
                     "label": "新人驾驶员培养协助-支援",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["支援"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助-支援" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "支援"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助-支援"
+                                }
+                            }
+                        }
                     }
                 }
             ]
@@ -535,37 +951,92 @@
                     "name": "新人驾驶员培养协助",
                     "label": "新人驾驶员培养协助",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["培养协助"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "培养协助"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助"
+                                }
+                            }
+                        }
                     }
                 },
                 {
                     "name": "新人驾驶员培养协助-防卫",
                     "label": "新人驾驶员培养协助-防卫",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["防卫"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助-防卫" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "防卫"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助-防卫"
+                                }
+                            }
+                        }
                     }
                 },
                 {
                     "name": "新人驾驶员培养协助-攻击",
                     "label": "新人驾驶员培养协助-攻击",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["攻击"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助-攻击" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "攻击"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助-攻击"
+                                }
+                            }
+                        }
                     }
                 },
                 {
                     "name": "新人驾驶员培养协助-火力",
                     "label": "新人驾驶员培养协助-火力",
                     "pipeline_override": {
-                        "选队伍2": { "recognition": { "param": { "expected": ["火力"] } } },
-                        "检查队伍": { "recognition": { "param": { "team2": "新人驾驶员培养协助-火力" } } }
+                        "选队伍2": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "火力"
+                                    ]
+                                }
+                            }
+                        },
+                        "检查队伍": {
+                            "recognition": {
+                                "param": {
+                                    "team2": "新人驾驶员培养协助-火力"
+                                }
+                            }
+                        }
                     }
                 }
             ]
         },
-
         "资源项目": {
             "type": "select",
             "label": "选择扫荡关卡",
@@ -578,6 +1049,11 @@
                         "异兽清剿关卡"
                     ],
                     "pipeline_override": {
+                        "主线-入口": {
+                            "next": [
+                                "体力检查（异兽清剿）-前点"
+                            ]
+                        },
                         "资源": {
                             "next": [
                                 "异兽清剿"
@@ -589,10 +1065,19 @@
                     "name": "核心制造",
                     "label": "核心制造",
                     "option": [
-                        "核心制造支线",
-                        "核心制造关卡"
+                        "核心制造·首选",
+                        "核心关卡·首选",
+                        "核心制造·次选",
+                        "核心关卡·次选",
+                        "核心制造·末选",
+                        "核心关卡·末选"
                     ],
                     "pipeline_override": {
+                        "主线-入口": {
+                            "next": [
+                                "体力检查（核心制造）-前点"
+                            ]
+                        },
                         "资源": {
                             "next": [
                                 "核心制造"
@@ -604,10 +1089,19 @@
                     "name": "队员特训",
                     "label": "队员特训",
                     "option": [
-                        "队员特训支线",
-                        "队员特训关卡"
+                        "队员特训·首选",
+                        "特训关卡·首选",
+                        "队员特训·次选",
+                        "特训关卡·次选",
+                        "队员特训·末选",
+                        "特训关卡·末选"
                     ],
                     "pipeline_override": {
+                        "主线-入口": {
+                            "next": [
+                                "体力检查（队员特训）-前点"
+                            ]
+                        },
                         "资源": {
                             "next": [
                                 "队员特训"
@@ -623,6 +1117,11 @@
                         "装甲进阶关卡"
                     ],
                     "pipeline_override": {
+                        "主线-入口": {
+                            "next": [
+                                "体力检查（装甲进阶）-前点"
+                            ]
+                        },
                         "资源": {
                             "next": [
                                 "装甲进阶"
@@ -671,130 +1170,6 @@
                 }
             ]
         },
-        "核心制造支线": {
-            "type": "select",
-            "label": "核心制造",
-            "description": "选择核心制造要执行的支线",
-            "cases": [
-                {
-                    "name": "生命核心",
-                    "label": "生命核心",
-                    "pipeline_override": {
-                        "核心制造": {
-                            "next": [
-                                "生命核心"
-                            ]
-                        }
-                    }
-                },
-                {
-                    "name": "攻击核心",
-                    "label": "攻击核心",
-                    "pipeline_override": {
-                        "核心制造": {
-                            "next": [
-                                "攻击核心"
-                            ]
-                        }
-                    }
-                },
-                {
-                    "name": "装甲核心",
-                    "label": "装甲核心",
-                    "pipeline_override": {
-                        "核心制造": {
-                            "next": [
-                                "装甲核心"
-                            ]
-                        }
-                    }
-                },
-                {
-                    "name": "暴击核心",
-                    "label": "暴击核心",
-                    "pipeline_override": {
-                        "核心制造": {
-                            "next": [
-                                "暴击核心"
-                            ]
-                        }
-                    }
-                },
-                {
-                    "name": "爆发核心",
-                    "label": "爆发核心",
-                    "pipeline_override": {
-                        "核心制造": {
-                            "next": [
-                                "爆发核心"
-                            ]
-                        }
-                    }
-                },
-                {
-                    "name": "机动核心（上）",
-                    "label": "机动核心（上）",
-                    "pipeline_override": {
-                        "核心制造": {
-                            "next": [
-                                "机动核心（上）"
-                            ]
-                        }
-                    }
-                }
-            ]
-        },
-        "队员特训支线": {
-            "type": "select",
-            "label": "队员特训",
-            "description": "选择队员特训要执行的支线",
-            "cases": [
-                {
-                    "name": "防卫觉醒",
-                    "label": "防卫觉醒",
-                    "pipeline_override": {
-                        "队员特训": {
-                            "next": [
-                                "防卫觉醒"
-                            ]
-                        }
-                    }
-                },
-                {
-                    "name": "攻击觉醒",
-                    "label": "攻击觉醒",
-                    "pipeline_override": {
-                        "队员特训": {
-                            "next": [
-                                "攻击觉醒"
-                            ]
-                        }
-                    }
-                },
-                {
-                    "name": "火力觉醒",
-                    "label": "火力觉醒",
-                    "pipeline_override": {
-                        "队员特训": {
-                            "next": [
-                                "火力觉醒"
-                            ]
-                        }
-                    }
-                },
-                {
-                    "name": "支援觉醒",
-                    "label": "支援觉醒",
-                    "pipeline_override": {
-                        "队员特训": {
-                            "next": [
-                                "支援觉醒"
-                            ]
-                        }
-                    }
-                }
-            ]
-        },
         "装甲进阶支线": {
             "type": "select",
             "label": "装甲进阶",
@@ -832,54 +1207,126 @@
                     "name": "05",
                     "label": "05",
                     "pipeline_override": {
-                        "经验获取": { "next": ["清剿-05"] },
-                        "盾币获取": { "next": ["清剿-05"] },
-                        "幻化星碎": { "next": ["清剿-05"] }
+                        "经验获取": {
+                            "next": [
+                                "清剿-05"
+                            ]
+                        },
+                        "盾币获取": {
+                            "next": [
+                                "清剿-05"
+                            ]
+                        },
+                        "幻化星碎": {
+                            "next": [
+                                "清剿-05"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "06",
                     "label": "06",
                     "pipeline_override": {
-                        "经验获取": { "next": ["清剿-06"] },
-                        "盾币获取": { "next": ["清剿-06"] },
-                        "幻化星碎": { "next": ["清剿-06"] }
+                        "经验获取": {
+                            "next": [
+                                "清剿-06"
+                            ]
+                        },
+                        "盾币获取": {
+                            "next": [
+                                "清剿-06"
+                            ]
+                        },
+                        "幻化星碎": {
+                            "next": [
+                                "清剿-06"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "07",
                     "label": "07",
                     "pipeline_override": {
-                        "经验获取": { "next": ["清剿-07"] },
-                        "盾币获取": { "next": ["清剿-07"] },
-                        "幻化星碎": { "next": ["清剿-07"] }
+                        "经验获取": {
+                            "next": [
+                                "清剿-07"
+                            ]
+                        },
+                        "盾币获取": {
+                            "next": [
+                                "清剿-07"
+                            ]
+                        },
+                        "幻化星碎": {
+                            "next": [
+                                "清剿-07"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "08",
                     "label": "08",
                     "pipeline_override": {
-                        "经验获取": { "next": ["清剿-08"] },
-                        "盾币获取": { "next": ["清剿-08"] },
-                        "幻化星碎": { "next": ["清剿-08"] }
+                        "经验获取": {
+                            "next": [
+                                "清剿-08"
+                            ]
+                        },
+                        "盾币获取": {
+                            "next": [
+                                "清剿-08"
+                            ]
+                        },
+                        "幻化星碎": {
+                            "next": [
+                                "清剿-08"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "09",
                     "label": "09",
                     "pipeline_override": {
-                        "经验获取": { "next": ["清剿-09"] },
-                        "盾币获取": { "next": ["清剿-09"] },
-                        "幻化星碎": { "next": ["清剿-09"] }
+                        "经验获取": {
+                            "next": [
+                                "清剿-09"
+                            ]
+                        },
+                        "盾币获取": {
+                            "next": [
+                                "清剿-09"
+                            ]
+                        },
+                        "幻化星碎": {
+                            "next": [
+                                "清剿-09"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "10",
                     "label": "10",
                     "pipeline_override": {
-                        "经验获取": { "next": ["清剿-10"] },
-                        "盾币获取": { "next": ["清剿-10"] },
-                        "幻化星碎": { "next": ["清剿-10"] }
+                        "经验获取": {
+                            "next": [
+                                "清剿-10"
+                            ]
+                        },
+                        "盾币获取": {
+                            "next": [
+                                "清剿-10"
+                            ]
+                        },
+                        "幻化星碎": {
+                            "next": [
+                                "清剿-10"
+                            ]
+                        }
                     }
                 }
             ]
@@ -893,60 +1340,180 @@
                     "name": "01",
                     "label": "01",
                     "pipeline_override": {
-                        "生命核心": { "next": ["核心-01"] },
-                        "攻击核心": { "next": ["核心-01"] },
-                        "装甲核心": { "next": ["核心-01"] },
-                        "暴击核心": { "next": ["核心-01"] },
-                        "爆发核心": { "next": ["核心-01"] },
-                        "机动核心（下）": { "next": ["核心-01"] }
+                        "生命核心": {
+                            "next": [
+                                "核心-01"
+                            ]
+                        },
+                        "攻击核心": {
+                            "next": [
+                                "核心-01"
+                            ]
+                        },
+                        "装甲核心": {
+                            "next": [
+                                "核心-01"
+                            ]
+                        },
+                        "暴击核心": {
+                            "next": [
+                                "核心-01"
+                            ]
+                        },
+                        "爆发核心": {
+                            "next": [
+                                "核心-01"
+                            ]
+                        },
+                        "机动核心（下）": {
+                            "next": [
+                                "核心-01"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "02",
                     "label": "02",
                     "pipeline_override": {
-                        "生命核心": { "next": ["核心-02"] },
-                        "攻击核心": { "next": ["核心-02"] },
-                        "装甲核心": { "next": ["核心-02"] },
-                        "暴击核心": { "next": ["核心-02"] },
-                        "爆发核心": { "next": ["核心-02"] },
-                        "机动核心（下）": { "next": ["核心-02"] }
+                        "生命核心": {
+                            "next": [
+                                "核心-02"
+                            ]
+                        },
+                        "攻击核心": {
+                            "next": [
+                                "核心-02"
+                            ]
+                        },
+                        "装甲核心": {
+                            "next": [
+                                "核心-02"
+                            ]
+                        },
+                        "暴击核心": {
+                            "next": [
+                                "核心-02"
+                            ]
+                        },
+                        "爆发核心": {
+                            "next": [
+                                "核心-02"
+                            ]
+                        },
+                        "机动核心（下）": {
+                            "next": [
+                                "核心-02"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "03",
                     "label": "03",
                     "pipeline_override": {
-                        "生命核心": { "next": ["核心-03"] },
-                        "攻击核心": { "next": ["核心-03"] },
-                        "装甲核心": { "next": ["核心-03"] },
-                        "暴击核心": { "next": ["核心-03"] },
-                        "爆发核心": { "next": ["核心-03"] },
-                        "机动核心（下）": { "next": ["核心-03"] }
+                        "生命核心": {
+                            "next": [
+                                "核心-03"
+                            ]
+                        },
+                        "攻击核心": {
+                            "next": [
+                                "核心-03"
+                            ]
+                        },
+                        "装甲核心": {
+                            "next": [
+                                "核心-03"
+                            ]
+                        },
+                        "暴击核心": {
+                            "next": [
+                                "核心-03"
+                            ]
+                        },
+                        "爆发核心": {
+                            "next": [
+                                "核心-03"
+                            ]
+                        },
+                        "机动核心（下）": {
+                            "next": [
+                                "核心-03"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "04",
                     "label": "04",
                     "pipeline_override": {
-                        "生命核心": { "next": ["核心-04"] },
-                        "攻击核心": { "next": ["核心-04"] },
-                        "装甲核心": { "next": ["核心-04"] },
-                        "暴击核心": { "next": ["核心-04"] },
-                        "爆发核心": { "next": ["核心-04"] },
-                        "机动核心（下）": { "next": ["核心-04"] }
+                        "生命核心": {
+                            "next": [
+                                "核心-04"
+                            ]
+                        },
+                        "攻击核心": {
+                            "next": [
+                                "核心-04"
+                            ]
+                        },
+                        "装甲核心": {
+                            "next": [
+                                "核心-04"
+                            ]
+                        },
+                        "暴击核心": {
+                            "next": [
+                                "核心-04"
+                            ]
+                        },
+                        "爆发核心": {
+                            "next": [
+                                "核心-04"
+                            ]
+                        },
+                        "机动核心（下）": {
+                            "next": [
+                                "核心-04"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "05",
                     "label": "05",
                     "pipeline_override": {
-                        "生命核心": { "next": ["核心-05"] },
-                        "攻击核心": { "next": ["核心-05"] },
-                        "装甲核心": { "next": ["核心-05"] },
-                        "暴击核心": { "next": ["核心-05"] },
-                        "爆发核心": { "next": ["核心-05"] },
-                        "机动核心（下）": { "next": ["核心-05"] }
+                        "生命核心": {
+                            "next": [
+                                "核心-05"
+                            ]
+                        },
+                        "攻击核心": {
+                            "next": [
+                                "核心-05"
+                            ]
+                        },
+                        "装甲核心": {
+                            "next": [
+                                "核心-05"
+                            ]
+                        },
+                        "暴击核心": {
+                            "next": [
+                                "核心-05"
+                            ]
+                        },
+                        "爆发核心": {
+                            "next": [
+                                "核心-05"
+                            ]
+                        },
+                        "机动核心（下）": {
+                            "next": [
+                                "核心-05"
+                            ]
+                        }
                     }
                 }
             ]
@@ -960,60 +1527,156 @@
                     "name": "05",
                     "label": "05",
                     "pipeline_override": {
-                        "防卫觉醒": { "next": ["清剿-05"] },
-                        "火力觉醒": { "next": ["清剿-05"] },
-                        "攻击觉醒": { "next": ["清剿-05"] },
-                        "支援觉醒": { "next": ["清剿-05"] }
+                        "防卫觉醒": {
+                            "next": [
+                                "清剿-05"
+                            ]
+                        },
+                        "火力觉醒": {
+                            "next": [
+                                "清剿-05"
+                            ]
+                        },
+                        "攻击觉醒": {
+                            "next": [
+                                "清剿-05"
+                            ]
+                        },
+                        "支援觉醒": {
+                            "next": [
+                                "清剿-05"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "06",
                     "label": "06",
                     "pipeline_override": {
-                        "防卫觉醒": { "next": ["清剿-06"] },
-                        "火力觉醒": { "next": ["清剿-06"] },
-                        "攻击觉醒": { "next": ["清剿-06"] },
-                        "支援觉醒": { "next": ["清剿-06"] }
+                        "防卫觉醒": {
+                            "next": [
+                                "清剿-06"
+                            ]
+                        },
+                        "火力觉醒": {
+                            "next": [
+                                "清剿-06"
+                            ]
+                        },
+                        "攻击觉醒": {
+                            "next": [
+                                "清剿-06"
+                            ]
+                        },
+                        "支援觉醒": {
+                            "next": [
+                                "清剿-06"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "07",
                     "label": "07",
                     "pipeline_override": {
-                        "防卫觉醒": { "next": ["清剿-07"] },
-                        "火力觉醒": { "next": ["清剿-07"] },
-                        "攻击觉醒": { "next": ["清剿-07"] },
-                        "支援觉醒": { "next": ["清剿-07"] }
+                        "防卫觉醒": {
+                            "next": [
+                                "清剿-07"
+                            ]
+                        },
+                        "火力觉醒": {
+                            "next": [
+                                "清剿-07"
+                            ]
+                        },
+                        "攻击觉醒": {
+                            "next": [
+                                "清剿-07"
+                            ]
+                        },
+                        "支援觉醒": {
+                            "next": [
+                                "清剿-07"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "08",
                     "label": "08",
                     "pipeline_override": {
-                        "防卫觉醒": { "next": ["清剿-08"] },
-                        "火力觉醒": { "next": ["清剿-08"] },
-                        "攻击觉醒": { "next": ["清剿-08"] },
-                        "支援觉醒": { "next": ["清剿-08"] }
+                        "防卫觉醒": {
+                            "next": [
+                                "清剿-08"
+                            ]
+                        },
+                        "火力觉醒": {
+                            "next": [
+                                "清剿-08"
+                            ]
+                        },
+                        "攻击觉醒": {
+                            "next": [
+                                "清剿-08"
+                            ]
+                        },
+                        "支援觉醒": {
+                            "next": [
+                                "清剿-08"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "09",
                     "label": "09",
                     "pipeline_override": {
-                        "防卫觉醒": { "next": ["清剿-09"] },
-                        "火力觉醒": { "next": ["清剿-09"] },
-                        "攻击觉醒": { "next": ["清剿-09"] },
-                        "支援觉醒": { "next": ["清剿-09"] }
+                        "防卫觉醒": {
+                            "next": [
+                                "清剿-09"
+                            ]
+                        },
+                        "火力觉醒": {
+                            "next": [
+                                "清剿-09"
+                            ]
+                        },
+                        "攻击觉醒": {
+                            "next": [
+                                "清剿-09"
+                            ]
+                        },
+                        "支援觉醒": {
+                            "next": [
+                                "清剿-09"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "10",
                     "label": "10",
                     "pipeline_override": {
-                        "防卫觉醒": { "next": ["清剿-10"] },
-                        "火力觉醒": { "next": ["清剿-10"] },
-                        "攻击觉醒": { "next": ["清剿-10"] },
-                        "支援觉醒": { "next": ["清剿-10"] }
+                        "防卫觉醒": {
+                            "next": [
+                                "清剿-10"
+                            ]
+                        },
+                        "火力觉醒": {
+                            "next": [
+                                "清剿-10"
+                            ]
+                        },
+                        "攻击觉醒": {
+                            "next": [
+                                "清剿-10"
+                            ]
+                        },
+                        "支援觉醒": {
+                            "next": [
+                                "清剿-10"
+                            ]
+                        }
                     }
                 }
             ]
@@ -1027,45 +1690,105 @@
                     "name": "01",
                     "label": "01",
                     "pipeline_override": {
-                        "超限共鸣-逆爱": { "next": ["核心-01"] },
-                        "超限共鸣-索贝克": { "next": ["核心-01"] },
-                        "超限共鸣-利维坦": { "next": ["核心-01"] }
+                        "超限共鸣-逆爱": {
+                            "next": [
+                                "核心-01"
+                            ]
+                        },
+                        "超限共鸣-索贝克": {
+                            "next": [
+                                "核心-01"
+                            ]
+                        },
+                        "超限共鸣-利维坦": {
+                            "next": [
+                                "核心-01"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "02",
                     "label": "02",
                     "pipeline_override": {
-                        "超限共鸣-逆爱": { "next": ["核心-02"] },
-                        "超限共鸣-索贝克": { "next": ["核心-02"] },
-                        "超限共鸣-利维坦": { "next": ["核心-02"] }
+                        "超限共鸣-逆爱": {
+                            "next": [
+                                "核心-02"
+                            ]
+                        },
+                        "超限共鸣-索贝克": {
+                            "next": [
+                                "核心-02"
+                            ]
+                        },
+                        "超限共鸣-利维坦": {
+                            "next": [
+                                "核心-02"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "03",
                     "label": "03",
                     "pipeline_override": {
-                        "超限共鸣-逆爱": { "next": ["核心-03"] },
-                        "超限共鸣-索贝克": { "next": ["核心-03"] },
-                        "超限共鸣-利维坦": { "next": ["核心-03"] }
+                        "超限共鸣-逆爱": {
+                            "next": [
+                                "核心-03"
+                            ]
+                        },
+                        "超限共鸣-索贝克": {
+                            "next": [
+                                "核心-03"
+                            ]
+                        },
+                        "超限共鸣-利维坦": {
+                            "next": [
+                                "核心-03"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "04",
                     "label": "04",
                     "pipeline_override": {
-                        "超限共鸣-逆爱": { "next": ["核心-04"] },
-                        "超限共鸣-索贝克": { "next": ["核心-04"] },
-                        "超限共鸣-利维坦": { "next": ["核心-04"] }
+                        "超限共鸣-逆爱": {
+                            "next": [
+                                "核心-04"
+                            ]
+                        },
+                        "超限共鸣-索贝克": {
+                            "next": [
+                                "核心-04"
+                            ]
+                        },
+                        "超限共鸣-利维坦": {
+                            "next": [
+                                "核心-04"
+                            ]
+                        }
                     }
                 },
                 {
                     "name": "05",
                     "label": "05",
                     "pipeline_override": {
-                        "超限共鸣-逆爱": { "next": ["核心-05"] },
-                        "超限共鸣-索贝克": { "next": ["核心-05"] },
-                        "超限共鸣-利维坦": { "next": ["核心-05"] }
+                        "超限共鸣-逆爱": {
+                            "next": [
+                                "核心-05"
+                            ]
+                        },
+                        "超限共鸣-索贝克": {
+                            "next": [
+                                "核心-05"
+                            ]
+                        },
+                        "超限共鸣-利维坦": {
+                            "next": [
+                                "核心-05"
+                            ]
+                        }
                     }
                 }
             ]
@@ -1256,11 +1979,6 @@
                             "next": [
                                 "换到每月任务"
                             ]
-                        },
-                        "换到每周任务": {
-                            "next": [
-                                "换到每月任务"
-                            ]
                         }
                     }
                 }
@@ -1288,11 +2006,6 @@
                             "next": [
                                 "返回左上角（任务）"
                             ]
-                        },
-                        "换到每月任务": {
-                            "next": [
-                                "返回左上角（任务）"
-                            ]
                         }
                     }
                 }
@@ -1307,16 +2020,96 @@
                     "name": "全部开启",
                     "label": "全部开启",
                     "pipeline_override": {
-                        "耀闪的残响": { "recognition": { "param": { "expected": ["耀闪的残响"] } } },
-                        "精英调度卷": { "recognition": { "param": { "expected": ["精英调度卷"] } } },
-                        "定向调度卷": { "recognition": { "param": { "expected": ["定向调度卷"] } } },
-                        "绀紫的残响": { "recognition": { "param": { "expected": ["绀紫的残响"] } } },
-                        "浓缩能量合剂": { "recognition": { "param": { "expected": ["浓缩能量合剂"] } } },
-                        "原始核心结晶": { "recognition": { "param": { "expected": ["原始核心结晶"] } } },
-                        "原始核心晶块": { "recognition": { "param": { "expected": ["原始核心晶块"] } } },
-                        "原始核心芯片": { "recognition": { "param": { "expected": ["原始核心芯片"] } } },
-                        "原始核心碎片": { "recognition": { "param": { "expected": ["原始核心碎片"] } } },
-                        "绝密报告资料": { "recognition": { "param": { "expected": ["绝密报告资料"] } } }
+                        "耀闪的残响": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "耀闪的残响"
+                                    ]
+                                }
+                            }
+                        },
+                        "精英调度卷": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "精英调度卷"
+                                    ]
+                                }
+                            }
+                        },
+                        "定向调度卷": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "定向调度卷"
+                                    ]
+                                }
+                            }
+                        },
+                        "绀紫的残响": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "绀紫的残响"
+                                    ]
+                                }
+                            }
+                        },
+                        "浓缩能量合剂": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "浓缩能量合剂"
+                                    ]
+                                }
+                            }
+                        },
+                        "原始核心结晶": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "原始核心结晶"
+                                    ]
+                                }
+                            }
+                        },
+                        "原始核心晶块": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "原始核心晶块"
+                                    ]
+                                }
+                            }
+                        },
+                        "原始核心芯片": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "原始核心芯片"
+                                    ]
+                                }
+                            }
+                        },
+                        "原始核心碎片": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "原始核心碎片"
+                                    ]
+                                }
+                            }
+                        },
+                        "绝密报告资料": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "绝密报告资料"
+                                    ]
+                                }
+                            }
+                        }
                     },
                     "option": []
                 },
@@ -1324,16 +2117,96 @@
                     "name": "全部关闭",
                     "label": "全部关闭",
                     "pipeline_override": {
-                        "耀闪的残响": { "recognition": { "param": { "expected": ["@@@"] } } },
-                        "精英调度卷": { "recognition": { "param": { "expected": ["@@@"] } } },
-                        "定向调度卷": { "recognition": { "param": { "expected": ["@@@"] } } },
-                        "绀紫的残响": { "recognition": { "param": { "expected": ["@@@"] } } },
-                        "浓缩能量合剂": { "recognition": { "param": { "expected": ["@@@"] } } },
-                        "原始核心结晶": { "recognition": { "param": { "expected": ["@@@"] } } },
-                        "原始核心晶块": { "recognition": { "param": { "expected": ["@@@"] } } },
-                        "原始核心芯片": { "recognition": { "param": { "expected": ["@@@"] } } },
-                        "原始核心碎片": { "recognition": { "param": { "expected": ["@@@"] } } },
-                        "绝密报告资料": { "recognition": { "param": { "expected": ["@@@"] } } }
+                        "耀闪的残响": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "@@@"
+                                    ]
+                                }
+                            }
+                        },
+                        "精英调度卷": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "@@@"
+                                    ]
+                                }
+                            }
+                        },
+                        "定向调度卷": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "@@@"
+                                    ]
+                                }
+                            }
+                        },
+                        "绀紫的残响": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "@@@"
+                                    ]
+                                }
+                            }
+                        },
+                        "浓缩能量合剂": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "@@@"
+                                    ]
+                                }
+                            }
+                        },
+                        "原始核心结晶": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "@@@"
+                                    ]
+                                }
+                            }
+                        },
+                        "原始核心晶块": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "@@@"
+                                    ]
+                                }
+                            }
+                        },
+                        "原始核心芯片": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "@@@"
+                                    ]
+                                }
+                            }
+                        },
+                        "原始核心碎片": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "@@@"
+                                    ]
+                                }
+                            }
+                        },
+                        "绝密报告资料": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "@@@"
+                                    ]
+                                }
+                            }
+                        }
                     },
                     "option": []
                 },
@@ -1790,6 +2663,1233 @@
                             "next": [
                                 "获得资源（任务·每月完成）"
                             ]
+                        }
+                    }
+                }
+            ]
+        },
+        "核心制造·首选": {
+            "type": "select",
+            "label": "① 首选",
+            "cases": [
+                {
+                    "name": "生命核心",
+                    "label": "生命核心（默认）",
+                    "pipeline_override": {
+                        "核心-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "生命核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "生命核心"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "攻击核心",
+                    "label": "攻击核心",
+                    "pipeline_override": {
+                        "核心-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "攻击核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "攻击核心"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "装甲核心",
+                    "label": "装甲核心",
+                    "pipeline_override": {
+                        "核心-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "装甲核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "装甲核心"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "暴击核心",
+                    "label": "暴击核心",
+                    "pipeline_override": {
+                        "核心-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "暴击核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "暴击核心"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "爆发核心",
+                    "label": "爆发核心",
+                    "pipeline_override": {
+                        "核心-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "爆发核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "爆发核心"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "机动核心",
+                    "label": "机动核心",
+                    "pipeline_override": {
+                        "核心-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "机动核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "机动核心（上）"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "不选",
+                    "label": "不选（跳过这一档）",
+                    "pipeline_override": {
+                        "核心-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "@@@"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "核心制造·次选": {
+            "type": "select",
+            "label": "② 次选",
+            "cases": [
+                {
+                    "name": "生命核心",
+                    "label": "生命核心",
+                    "pipeline_override": {
+                        "核心-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "生命核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "生命核心"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "攻击核心",
+                    "label": "攻击核心（默认）",
+                    "pipeline_override": {
+                        "核心-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "攻击核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "攻击核心"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "装甲核心",
+                    "label": "装甲核心",
+                    "pipeline_override": {
+                        "核心-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "装甲核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "装甲核心"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "暴击核心",
+                    "label": "暴击核心",
+                    "pipeline_override": {
+                        "核心-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "暴击核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "暴击核心"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "爆发核心",
+                    "label": "爆发核心",
+                    "pipeline_override": {
+                        "核心-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "爆发核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "爆发核心"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "机动核心",
+                    "label": "机动核心",
+                    "pipeline_override": {
+                        "核心-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "机动核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "机动核心（上）"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "不选",
+                    "label": "不选（跳过这一档）",
+                    "pipeline_override": {
+                        "核心-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "@@@"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "核心制造·末选": {
+            "type": "select",
+            "label": "③ 末选",
+            "cases": [
+                {
+                    "name": "生命核心",
+                    "label": "生命核心",
+                    "pipeline_override": {
+                        "核心-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "生命核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "生命核心"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "攻击核心",
+                    "label": "攻击核心",
+                    "pipeline_override": {
+                        "核心-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "攻击核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "攻击核心"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "装甲核心",
+                    "label": "装甲核心（默认）",
+                    "pipeline_override": {
+                        "核心-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "装甲核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "装甲核心"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "暴击核心",
+                    "label": "暴击核心",
+                    "pipeline_override": {
+                        "核心-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "暴击核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "暴击核心"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "爆发核心",
+                    "label": "爆发核心",
+                    "pipeline_override": {
+                        "核心-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "爆发核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "爆发核心"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "机动核心",
+                    "label": "机动核心",
+                    "pipeline_override": {
+                        "核心-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "机动核心",
+                                        "level": "05"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "机动核心（上）"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "不选",
+                    "label": "不选（跳过这一档）",
+                    "pipeline_override": {
+                        "核心-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "@@@"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "队员特训·首选": {
+            "type": "select",
+            "label": "① 首选",
+            "cases": [
+                {
+                    "name": "防卫觉醒",
+                    "label": "防卫觉醒（默认）",
+                    "pipeline_override": {
+                        "特训-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "防卫觉醒",
+                                        "level": "10"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "防卫觉醒"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "攻击觉醒",
+                    "label": "攻击觉醒",
+                    "pipeline_override": {
+                        "特训-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "攻击觉醒",
+                                        "level": "10"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "攻击觉醒"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "火力觉醒",
+                    "label": "火力觉醒",
+                    "pipeline_override": {
+                        "特训-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "火力觉醒",
+                                        "level": "10"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "火力觉醒"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "支援觉醒",
+                    "label": "支援觉醒",
+                    "pipeline_override": {
+                        "特训-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "支援觉醒",
+                                        "level": "10"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "支援觉醒"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "不选",
+                    "label": "不选（跳过这一档）",
+                    "pipeline_override": {
+                        "特训-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "@@@"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "队员特训·次选": {
+            "type": "select",
+            "label": "② 次选",
+            "cases": [
+                {
+                    "name": "防卫觉醒",
+                    "label": "防卫觉醒",
+                    "pipeline_override": {
+                        "特训-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "防卫觉醒",
+                                        "level": "10"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "防卫觉醒"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "攻击觉醒",
+                    "label": "攻击觉醒（默认）",
+                    "pipeline_override": {
+                        "特训-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "攻击觉醒",
+                                        "level": "10"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "攻击觉醒"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "火力觉醒",
+                    "label": "火力觉醒",
+                    "pipeline_override": {
+                        "特训-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "火力觉醒",
+                                        "level": "10"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "火力觉醒"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "支援觉醒",
+                    "label": "支援觉醒",
+                    "pipeline_override": {
+                        "特训-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "支援觉醒",
+                                        "level": "10"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "支援觉醒"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "不选",
+                    "label": "不选（跳过这一档）",
+                    "pipeline_override": {
+                        "特训-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "@@@"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "队员特训·末选": {
+            "type": "select",
+            "label": "③ 末选",
+            "cases": [
+                {
+                    "name": "防卫觉醒",
+                    "label": "防卫觉醒",
+                    "pipeline_override": {
+                        "特训-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "防卫觉醒",
+                                        "level": "10"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "防卫觉醒"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "攻击觉醒",
+                    "label": "攻击觉醒",
+                    "pipeline_override": {
+                        "特训-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "攻击觉醒",
+                                        "level": "10"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "攻击觉醒"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "火力觉醒",
+                    "label": "火力觉醒（默认）",
+                    "pipeline_override": {
+                        "特训-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "火力觉醒",
+                                        "level": "10"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "火力觉醒"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "支援觉醒",
+                    "label": "支援觉醒",
+                    "pipeline_override": {
+                        "特训-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "支援觉醒",
+                                        "level": "10"
+                                    }
+                                }
+                            },
+                            "next": [
+                                "支援觉醒"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "不选",
+                    "label": "不选（跳过这一档）",
+                    "pipeline_override": {
+                        "特训-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "course": "@@@"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "核心关卡·首选": {
+            "type": "select",
+            "label": "① 关卡",
+            "cases": [
+                {
+                    "name": "05",
+                    "label": "05（默认）",
+                    "pipeline_override": {
+                        "核心-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "05"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "01",
+                    "label": "01",
+                    "pipeline_override": {
+                        "核心-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "01"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "02",
+                    "label": "02",
+                    "pipeline_override": {
+                        "核心-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "02"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "03",
+                    "label": "03",
+                    "pipeline_override": {
+                        "核心-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "03"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "04",
+                    "label": "04",
+                    "pipeline_override": {
+                        "核心-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "04"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "核心关卡·次选": {
+            "type": "select",
+            "label": "② 关卡",
+            "cases": [
+                {
+                    "name": "05",
+                    "label": "05（默认）",
+                    "pipeline_override": {
+                        "核心-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "05"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "01",
+                    "label": "01",
+                    "pipeline_override": {
+                        "核心-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "01"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "02",
+                    "label": "02",
+                    "pipeline_override": {
+                        "核心-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "02"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "03",
+                    "label": "03",
+                    "pipeline_override": {
+                        "核心-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "03"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "04",
+                    "label": "04",
+                    "pipeline_override": {
+                        "核心-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "04"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "核心关卡·末选": {
+            "type": "select",
+            "label": "③ 关卡",
+            "cases": [
+                {
+                    "name": "05",
+                    "label": "05（默认）",
+                    "pipeline_override": {
+                        "核心-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "05"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "01",
+                    "label": "01",
+                    "pipeline_override": {
+                        "核心-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "01"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "02",
+                    "label": "02",
+                    "pipeline_override": {
+                        "核心-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "02"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "03",
+                    "label": "03",
+                    "pipeline_override": {
+                        "核心-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "03"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "04",
+                    "label": "04",
+                    "pipeline_override": {
+                        "核心-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "04"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "特训关卡·首选": {
+            "type": "select",
+            "label": "① 关卡",
+            "cases": [
+                {
+                    "name": "10",
+                    "label": "10（默认）",
+                    "pipeline_override": {
+                        "特训-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "10"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "05",
+                    "label": "05",
+                    "pipeline_override": {
+                        "特训-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "05"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "06",
+                    "label": "06",
+                    "pipeline_override": {
+                        "特训-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "06"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "07",
+                    "label": "07",
+                    "pipeline_override": {
+                        "特训-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "07"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "08",
+                    "label": "08",
+                    "pipeline_override": {
+                        "特训-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "08"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "09",
+                    "label": "09",
+                    "pipeline_override": {
+                        "特训-首选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "09"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "特训关卡·次选": {
+            "type": "select",
+            "label": "② 关卡",
+            "cases": [
+                {
+                    "name": "10",
+                    "label": "10（默认）",
+                    "pipeline_override": {
+                        "特训-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "10"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "05",
+                    "label": "05",
+                    "pipeline_override": {
+                        "特训-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "05"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "06",
+                    "label": "06",
+                    "pipeline_override": {
+                        "特训-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "06"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "07",
+                    "label": "07",
+                    "pipeline_override": {
+                        "特训-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "07"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "08",
+                    "label": "08",
+                    "pipeline_override": {
+                        "特训-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "08"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "09",
+                    "label": "09",
+                    "pipeline_override": {
+                        "特训-次选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "09"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "特训关卡·末选": {
+            "type": "select",
+            "label": "③ 关卡",
+            "cases": [
+                {
+                    "name": "10",
+                    "label": "10（默认）",
+                    "pipeline_override": {
+                        "特训-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "10"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "05",
+                    "label": "05",
+                    "pipeline_override": {
+                        "特训-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "05"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "06",
+                    "label": "06",
+                    "pipeline_override": {
+                        "特训-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "06"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "07",
+                    "label": "07",
+                    "pipeline_override": {
+                        "特训-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "07"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "08",
+                    "label": "08",
+                    "pipeline_override": {
+                        "特训-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "08"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "09",
+                    "label": "09",
+                    "pipeline_override": {
+                        "特训-末选": {
+                            "recognition": {
+                                "param": {
+                                    "custom_recognition_param": {
+                                        "level": "09"
+                                    }
+                                }
+                            }
                         }
                     }
                 }

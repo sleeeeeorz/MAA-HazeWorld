@@ -1,49 +1,26 @@
 {
-    "$__mpe_config_每日日常准备_邮箱": {
+    "$__mpe_config_每日日常准备_邮箱领取": {
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1794249088740,
+            "lastSyncTime": 1797658188274,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\MAA\\MAA-HazeWorld\\assets\\resource\\pipeline\\每日日常准备_邮箱领取.json",
             "savedViewport": {
-                "x": 550,
-                "y": 606,
-                "zoom": 0.2
+                "x": -879,
+                "y": 970,
+                "zoom": 0.79
             },
             "filename": "每日日常准备_邮箱领取",
-            "version": "v2.1.1"
+            "version": "v2.2.0"
         }
     },
-    "$__mpe_external_签到-入口_每日日常准备_邮箱": {
+    "$__mpe_external_签到-_每日日常准备_邮箱领取": {
         "$__mpe_code": {
             "position": {
                 "x": 3013,
                 "y": -630
-            }
-        }
-    },
-    "多次点击（邮箱）": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "眼睛.png"
-                ],
-                "threshold": [
-                    0.95
-                ]
-            }
-        },
-        "focus": "识别邮箱弹窗",
-        "next": [
-            "点关闭按钮（邮箱）"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 2373,
-                "y": -1159
             }
         }
     },
@@ -57,20 +34,20 @@
                 }
             }
         },
+        "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "邮箱领取"
+        ],
+        "on_error": [
+            "返回（邮箱）"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 453,
                 "y": -826
             }
-        },
-        "post_delay": 5000,
-        "on_error": [
-            "邮箱-返回"
-        ],
-        "timeout": 5000
+        }
     },
     "日志-确认邮箱奖励": {
         "action": {
@@ -82,6 +59,7 @@
                 }
             }
         },
+        "post_delay": 5000,
         "next": [
             "邮箱-空白点击"
         ],
@@ -90,30 +68,7 @@
                 "x": 1413,
                 "y": -826
             }
-        },
-        "post_delay": 5000
-    },
-    "点关闭按钮（邮箱）": {
-        "pre_delay": 1000,
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    40,
-                    22,
-                    44,
-                    28
-                ]
-            }
-        },
-        "focus": "关闭邮箱弹窗",
-        "$__mpe_code": {
-            "position": {
-                "x": 2693,
-                "y": -1116
-            }
-        },
-        "post_delay": 5000
+        }
     },
     "确认返回（邮箱）": {
         "recognition": {
@@ -133,8 +88,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2373,
-                "y": -760
+                "x": 2396,
+                "y": -846
             }
         }
     },
@@ -154,20 +109,20 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "focus": "判断是否在邮箱界面",
         "next": [
             "日志-打开邮箱领取"
         ],
         "on_error": [
-            "邮箱-返回"
+            "返回（邮箱）"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 133,
                 "y": -848
             }
-        },
-        "timeout": 5000
+        }
     },
     "邮箱-空白点击": {
         "action": {
@@ -181,18 +136,18 @@
                 ]
             }
         },
+        "post_delay": 5000,
+        "timeout": 5000,
         "focus": "关闭邮件详情",
         "next": [
-            "邮箱-返回"
+            "返回（邮箱）"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 1733,
                 "y": -841
             }
-        },
-        "post_delay": 5000,
-        "timeout": 5000
+        }
     },
     "邮箱-获得资源": {
         "recognition": {
@@ -214,23 +169,17 @@
             }
         }
     },
-    "邮箱-返回": {
-        "max_hit": 8,
-        "recognition": {
-            "type": "TemplateMatch",
+    "返回（邮箱）": {
+        "max_hit": 3,
+        "action": {
+            "type": "ClickKey",
             "param": {
-                "template": [
-                    "左上角返回.png"
-                ]
+                "key": 4
             }
         },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 5000,
         "focus": "邮箱完成，返回",
         "next": [
-            "[JumpBack]多次点击（邮箱）",
+            "兜底（邮箱）",
             "确认返回（邮箱）"
         ],
         "$__mpe_code": {
@@ -239,7 +188,13 @@
                 "y": -847
             }
         },
-        "timeout": 5000
+        "on_error": [
+            "返回（邮箱）"
+        ],
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "timeout": 1000
     },
     "邮箱-重定向": {
         "action": {
@@ -251,17 +206,17 @@
                 }
             }
         },
+        "post_delay": 5000,
         "focus": "邮箱段结束",
         "next": [
             "签到-入口"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2693,
-                "y": -734
+                "x": 2708,
+                "y": -816
             }
-        },
-        "post_delay": 5000
+        }
     },
     "邮箱段": {
         "recognition": {
@@ -273,6 +228,7 @@
                 }
             }
         },
+        "timeout": 5000,
         "focus": "进入邮箱段",
         "next": [
             "邮箱-判断"
@@ -282,8 +238,7 @@
                 "x": -187,
                 "y": -794
             }
-        },
-        "timeout": 5000
+        }
     },
     "邮箱领取": {
         "recognition": {
@@ -303,6 +258,7 @@
         "action": {
             "type": "Click"
         },
+        "post_delay": 5000,
         "timeout": 5000,
         "focus": "点击领取邮件",
         "next": [
@@ -313,7 +269,42 @@
                 "x": 773,
                 "y": -873
             }
+        }
+    },
+    "$__mpe_external_签到-入口_每日日常准备_邮箱领取": {
+        "$__mpe_code": {
+            "position": {
+                "x": 3132,
+                "y": -824
+            }
+        }
+    },
+    "兜底（邮箱）": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    557,
+                    311,
+                    165,
+                    41
+                ],
+                "expected": [
+                    "是否退出游戏?"
+                ]
+            }
         },
-        "post_delay": 5000
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    684,
+                    440,
+                    96,
+                    31
+                ]
+            }
+        },
+        "post_delay": 2000
     }
 }

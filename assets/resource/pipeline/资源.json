@@ -3,17 +3,59 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1793036007716,
+            "lastSyncTime": 1797662143368,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\MAA\\MAA-HazeWorld\\assets\\resource\\pipeline\\资源.json",
             "savedViewport": {
-                "x": 54,
-                "y": 508,
-                "zoom": 0.2
+                "x": -2791,
+                "y": 67,
+                "zoom": 0.63
             },
             "filename": "资源",
-            "version": "v2.1.0"
+            "version": "v2.2.0"
+        }
+    },
+    "主线-入口": {
+        "timeout": 5000,
+        "next": [
+            "作战"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 0,
+                "y": 0
+            }
+        }
+    },
+    "作战": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1103,
+                    640,
+                    77,
+                    44
+                ],
+                "expected": [
+                    "作战"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 5000,
+        "timeout": 5000,
+        "next": [
+            "资源"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 941,
+                "y": 834
+            }
         }
     },
     "幻化星碎": {
@@ -35,6 +77,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "清剿-05",
             "清剿-06",
@@ -48,8 +91,7 @@
                 "x": 2298,
                 "y": 432
             }
-        },
-        "timeout": 5000
+        }
     },
     "异兽清剿": {
         "recognition": {
@@ -70,6 +112,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "经验获取",
             "盾币获取",
@@ -80,8 +123,7 @@
                 "x": 1823,
                 "y": 419
             }
-        },
-        "timeout": 5000
+        }
     },
     "扫荡未开通": {
         "action": {
@@ -93,16 +135,16 @@
                 }
             }
         },
+        "timeout": 5000,
         "next": [
             "资源-返回主界面"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 6624,
-                "y": 1348
+                "x": 4994,
+                "y": 739
             }
-        },
-        "timeout": 5000
+        }
     },
     "支援觉醒": {
         "recognition": {
@@ -123,6 +165,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "清剿-05",
             "清剿-06",
@@ -136,8 +179,7 @@
                 "x": 2744,
                 "y": 3935
             }
-        },
-        "timeout": 5000
+        }
     },
     "攻击核心": {
         "recognition": {
@@ -158,6 +200,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "核心-01",
             "核心-02",
@@ -170,8 +213,7 @@
                 "x": 2652,
                 "y": 1104
             }
-        },
-        "timeout": 5000
+        }
     },
     "攻击觉醒": {
         "recognition": {
@@ -192,6 +234,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "清剿-05",
             "清剿-06",
@@ -205,71 +248,7 @@
                 "x": 2740,
                 "y": 3144
             }
-        },
-        "timeout": 5000
-    },
-    "作战": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    1103,
-                    640,
-                    77,
-                    44
-                ],
-                "expected": [
-                    "作战"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 5000,
-        "next": [
-            "资源"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 941,
-                "y": 834
-            }
-        },
-        "timeout": 5000
-    },
-    "资源": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    484,
-                    141,
-                    66,
-                    29
-                ],
-                "expected": [
-                    "资源"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 5000,
-        "next": [
-            "异兽清剿",
-            "核心制造",
-            "队员特训",
-            "装甲进阶"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1291,
-                "y": 830
-            }
-        },
-        "timeout": 5000
+        }
     },
     "暴击核心": {
         "recognition": {
@@ -290,6 +269,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "核心-01",
             "核心-02",
@@ -302,8 +282,7 @@
                 "x": 2641,
                 "y": 1733
             }
-        },
-        "timeout": 5000
+        }
     },
     "机动核心（上）": {
         "action": {
@@ -328,6 +307,7 @@
                 ]
             }
         },
+        "timeout": 5000,
         "next": [
             "机动核心（下）"
         ],
@@ -336,8 +316,7 @@
                 "x": 2302,
                 "y": 2329
             }
-        },
-        "timeout": 5000
+        }
     },
     "机动核心（下）": {
         "recognition": {
@@ -358,6 +337,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "核心-01",
             "核心-02",
@@ -370,8 +350,7 @@
                 "x": 2628,
                 "y": 2385
             }
-        },
-        "timeout": 5000
+        }
     },
     "核心-01": {
         "recognition": {
@@ -493,6 +472,87 @@
             }
         }
     },
+    "核心-末选": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "course_open",
+                "custom_recognition_param": {
+                    "course": "装甲核心"
+                }
+            }
+        },
+        "timeout": 2000,
+        "next": [
+            "装甲核心"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2600,
+                "y": -220
+            }
+        }
+    },
+    "核心-次选": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "course_open",
+                "custom_recognition_param": {
+                    "course": "攻击核心"
+                }
+            }
+        },
+        "timeout": 2000,
+        "next": [
+            "攻击核心"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2600,
+                "y": -460
+            }
+        }
+    },
+    "核心-跳过": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "log_message",
+                "custom_action_param": {
+                    "msg": "核心：今天没有开放的目标分类，跳过"
+                }
+            }
+        },
+        "timeout": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 3300,
+                "y": -700
+            }
+        }
+    },
+    "核心-首选": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "course_open",
+                "custom_recognition_param": {
+                    "course": "生命核心"
+                }
+            }
+        },
+        "timeout": 2000,
+        "next": [
+            "生命核心"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2600,
+                "y": -700
+            }
+        }
+    },
     "核心制造": {
         "recognition": {
             "type": "OCR",
@@ -512,23 +572,24 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
-            "生命核心",
-            "攻击核心",
-            "装甲核心",
-            "暴击核心",
-            "爆发核心",
-            "机动核心（上）"
+            "核心-首选",
+            "核心-次选",
+            "核心-末选"
+        ],
+        "on_error": [
+            "核心-跳过"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 1892,
                 "y": 1049
             }
-        },
-        "timeout": 5000
+        }
     },
     "没有扫荡UI": {
+        "timeout": 5000,
         "next": [
             "资源-扫荡"
         ],
@@ -537,11 +598,10 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4782,
-                "y": 5260
+                "x": 4530,
+                "y": 379
             }
-        },
-        "timeout": 5000
+        }
     },
     "清剿-05": {
         "recognition": {
@@ -706,6 +766,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "清剿-05",
             "清剿-06",
@@ -719,8 +780,7 @@
                 "x": 2726,
                 "y": 3547
             }
-        },
-        "timeout": 5000
+        }
     },
     "爆发核心": {
         "recognition": {
@@ -741,6 +801,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "核心-01",
             "核心-02",
@@ -753,8 +814,88 @@
                 "x": 2644,
                 "y": 2047
             }
+        }
+    },
+    "特训-末选": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "course_open",
+                "custom_recognition_param": {
+                    "course": "火力觉醒"
+                }
+            }
         },
-        "timeout": 5000
+        "timeout": 2000,
+        "next": [
+            "火力觉醒"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2600,
+                "y": -220
+            }
+        }
+    },
+    "特训-次选": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "course_open",
+                "custom_recognition_param": {
+                    "course": "攻击觉醒"
+                }
+            }
+        },
+        "timeout": 2000,
+        "next": [
+            "攻击觉醒"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2600,
+                "y": -460
+            }
+        }
+    },
+    "特训-跳过": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "log_message",
+                "custom_action_param": {
+                    "msg": "特训：今天没有开放的目标分类，跳过"
+                }
+            }
+        },
+        "timeout": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 3300,
+                "y": -700
+            }
+        }
+    },
+    "特训-首选": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "course_open",
+                "custom_recognition_param": {
+                    "course": "防卫觉醒"
+                }
+            }
+        },
+        "timeout": 2000,
+        "next": [
+            "防卫觉醒"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2600,
+                "y": -700
+            }
+        }
     },
     "生命核心": {
         "recognition": {
@@ -775,6 +916,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "核心-01",
             "核心-02",
@@ -787,8 +929,7 @@
                 "x": 2668,
                 "y": 785
             }
-        },
-        "timeout": 5000
+        }
     },
     "盾币获取": {
         "recognition": {
@@ -809,6 +950,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "清剿-05",
             "清剿-06",
@@ -822,8 +964,7 @@
                 "x": 2230,
                 "y": 3
             }
-        },
-        "timeout": 5000
+        }
     },
     "经验获取": {
         "recognition": {
@@ -844,6 +985,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "清剿-05",
             "清剿-06",
@@ -857,8 +999,7 @@
                 "x": 2216,
                 "y": -347
             }
-        },
-        "timeout": 5000
+        }
     },
     "装甲核心": {
         "recognition": {
@@ -879,6 +1020,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "核心-01",
             "核心-02",
@@ -891,8 +1033,7 @@
                 "x": 2645,
                 "y": 1379
             }
-        },
-        "timeout": 5000
+        }
     },
     "装甲进阶": {
         "recognition": {
@@ -913,6 +1054,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "超限共鸣-逆爱",
             "超限共鸣-索贝克",
@@ -923,8 +1065,40 @@
                 "x": 1588,
                 "y": 4938
             }
+        }
+    },
+    "资源": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    484,
+                    141,
+                    66,
+                    29
+                ],
+                "expected": [
+                    "资源"
+                ]
+            }
         },
-        "timeout": 5000
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 5000,
+        "timeout": 5000,
+        "next": [
+            "异兽清剿",
+            "核心制造",
+            "队员特训",
+            "装甲进阶"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1291,
+                "y": 830
+            }
+        }
     },
     "资源-MAX": {
         "recognition": {
@@ -953,16 +1127,16 @@
             }
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "资源-开始扫荡"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 5350,
-                "y": 310
+                "x": 5344,
+                "y": 223
             }
-        },
-        "timeout": 5000
+        }
     },
     "资源-开始扫荡": {
         "recognition": {
@@ -983,19 +1157,16 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "资源-确认"
         ],
-        "on_error": [
-            "资源-返回主界面"
-        ],
         "$__mpe_code": {
             "position": {
-                "x": 5653,
-                "y": 325
+                "x": 5728,
+                "y": 223
             }
-        },
-        "timeout": 5000
+        }
     },
     "资源-扫荡": {
         "recognition": {
@@ -1016,16 +1187,16 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "资源-MAX"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 4988,
-                "y": 297
+                "y": 223
             }
-        },
-        "timeout": 5000
+        }
     },
     "资源-确认": {
         "recognition": {
@@ -1046,6 +1217,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "资源-返回主界面"
         ],
@@ -1054,8 +1226,7 @@
                 "x": 6131,
                 "y": 223
             }
-        },
-        "timeout": 5000
+        }
     },
     "资源-返回主界面": {
         "recognition": {
@@ -1072,13 +1243,10 @@
         "post_delay": 5000,
         "$__mpe_code": {
             "position": {
-                "x": 6567,
-                "y": 566
+                "x": 6779,
+                "y": 552
             }
-        },
-        "on_error": [
-            "结束任务（资源）"
-        ]
+        }
     },
     "超限共鸣-利维坦": {
         "recognition": {
@@ -1096,6 +1264,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "核心-01",
             "核心-02",
@@ -1108,8 +1277,7 @@
                 "x": 2717,
                 "y": 5377
             }
-        },
-        "timeout": 5000
+        }
     },
     "超限共鸣-索贝克": {
         "recognition": {
@@ -1127,6 +1295,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "核心-01",
             "核心-02",
@@ -1139,8 +1308,7 @@
                 "x": 2727,
                 "y": 4922
             }
-        },
-        "timeout": 5000
+        }
     },
     "超限共鸣-逆爱": {
         "recognition": {
@@ -1158,6 +1326,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "核心-01",
             "核心-02",
@@ -1170,8 +1339,7 @@
                 "x": 2732,
                 "y": 4541
             }
-        },
-        "timeout": 5000
+        }
     },
     "队员特训": {
         "recognition": {
@@ -1192,19 +1360,21 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
-            "防卫觉醒",
-            "攻击觉醒",
-            "火力觉醒",
-            "支援觉醒"
+            "特训-首选",
+            "特训-次选",
+            "特训-末选"
+        ],
+        "on_error": [
+            "特训-跳过"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 1711,
                 "y": 2995
             }
-        },
-        "timeout": 5000
+        }
     },
     "防卫觉醒": {
         "recognition": {
@@ -1225,6 +1395,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "清剿-05",
             "清剿-06",
@@ -1238,31 +1409,128 @@
                 "x": 2759,
                 "y": 2734
             }
-        },
-        "timeout": 5000
+        }
     },
     "结束任务（资源）": {
         "action": {
             "type": "StopTask"
         },
-        "post_delay": 1000,
-        "$__mpe_code": {
-            "position": {
-                "x": 0,
-                "y": 0
-            }
-        }
+        "post_delay": 1000
     },
-    "主线-入口": {
-        "next": [
-            "作战"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 0,
-                "y": 0
+    "体力检查（异兽清剿）": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "energy_below",
+                "custom_recognition_param": {
+                    "limit": 25,
+                    "roi": [
+                        600,
+                        25,
+                        240,
+                        90
+                    ]
+                }
             }
         },
-        "timeout": 5000
+        "next": [
+            "结束任务（资源）"
+        ]
+    },
+    "体力检查（异兽清剿）-前点": {
+        "timeout": 5000,
+        "next": [
+            "体力检查（异兽清剿）"
+        ],
+        "on_error": [
+            "作战"
+        ]
+    },
+    "体力检查（核心制造）": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "energy_below",
+                "custom_recognition_param": {
+                    "limit": 25,
+                    "roi": [
+                        600,
+                        25,
+                        240,
+                        90
+                    ]
+                }
+            }
+        },
+        "next": [
+            "结束任务（资源）"
+        ]
+    },
+    "体力检查（核心制造）-前点": {
+        "timeout": 5000,
+        "next": [
+            "体力检查（核心制造）"
+        ],
+        "on_error": [
+            "作战"
+        ]
+    },
+    "体力检查（队员特训）": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "energy_below",
+                "custom_recognition_param": {
+                    "limit": 25,
+                    "roi": [
+                        600,
+                        25,
+                        240,
+                        90
+                    ]
+                }
+            }
+        },
+        "next": [
+            "结束任务（资源）"
+        ]
+    },
+    "体力检查（队员特训）-前点": {
+        "timeout": 5000,
+        "next": [
+            "体力检查（队员特训）"
+        ],
+        "on_error": [
+            "作战"
+        ]
+    },
+    "体力检查（装甲进阶）": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "energy_below",
+                "custom_recognition_param": {
+                    "limit": 40,
+                    "roi": [
+                        600,
+                        25,
+                        240,
+                        90
+                    ]
+                }
+            }
+        },
+        "next": [
+            "结束任务（资源）"
+        ]
+    },
+    "体力检查（装甲进阶）-前点": {
+        "timeout": 5000,
+        "next": [
+            "体力检查（装甲进阶）"
+        ],
+        "on_error": [
+            "作战"
+        ]
     }
 }

@@ -401,6 +401,11 @@ class SupplyPending(CustomRecognition):
         today = dt.date.today()
         current_week = week_key(today)
 
+        # 今天已经补过卷（当天晚些时候又跑演习）→ 不再补，也不标记跳过
+        if today.isoformat() in set(entry.get("dates") or []):
+            print(f"[supply] 今天（{today.isoformat()}）已补过卷，不再补")
+            return CustomRecognition.AnalyzeResult(box=None, detail="今天已补卷")
+
         # 每周一刷新：新的一周重新判定，清掉上周的跳过标记，直接补一次
         if today.weekday() == 0:
             if entry.get("skip_week"):

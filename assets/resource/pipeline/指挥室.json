@@ -3,17 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1794824097447,
+            "lastSyncTime": 1797657340064,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\MAA\\MAA-HazeWorld\\assets\\resource\\pipeline\\指挥室.json",
             "savedViewport": {
-                "x": 258,
-                "y": -153,
-                "zoom": 0.63
+                "x": -3109,
+                "y": -229,
+                "zoom": 0.79
             },
             "filename": "指挥室",
-            "version": "v2.1.1"
+            "version": "v2.2.0"
         }
     },
     "12h-1": {
@@ -35,6 +35,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "推荐1"
         ],
@@ -43,8 +44,7 @@
                 "x": 1583,
                 "y": 1037
             }
-        },
-        "timeout": 5000
+        }
     },
     "12h-2": {
         "recognition": {
@@ -65,6 +65,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "推荐2"
         ],
@@ -73,8 +74,7 @@
                 "x": 3183,
                 "y": 1037
             }
-        },
-        "timeout": 5000
+        }
     },
     "4h-1": {
         "recognition": {
@@ -95,6 +95,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "推荐1"
         ],
@@ -103,8 +104,7 @@
                 "x": 1583,
                 "y": 690
             }
-        },
-        "timeout": 5000
+        }
     },
     "4h-2": {
         "recognition": {
@@ -125,6 +125,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "推荐2"
         ],
@@ -133,8 +134,7 @@
                 "x": 3183,
                 "y": 690
             }
-        },
-        "timeout": 5000
+        }
     },
     "8h-1": {
         "recognition": {
@@ -155,6 +155,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "推荐1"
         ],
@@ -163,8 +164,7 @@
                 "x": 1583,
                 "y": 343
             }
-        },
-        "timeout": 5000
+        }
     },
     "8h-2": {
         "recognition": {
@@ -185,6 +185,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "推荐2"
         ],
@@ -193,8 +194,7 @@
                 "x": 3183,
                 "y": 343
             }
-        },
-        "timeout": 5000
+        }
     },
     "全部收集": {
         "recognition": {
@@ -232,6 +232,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "取消"
         ],
@@ -240,8 +241,7 @@
                 "x": 1903,
                 "y": 1623
             }
-        },
-        "timeout": 5000
+        }
     },
     "取消": {
         "recognition": {
@@ -264,16 +264,16 @@
             }
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
-            "左上角返回（远征）"
+            "返回（远征）"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 4143,
                 "y": 690
             }
-        },
-        "timeout": 5000
+        }
     },
     "可领取": {
         "recognition": {
@@ -294,6 +294,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "可领取-点击领取"
         ],
@@ -302,8 +303,7 @@
                 "x": -17,
                 "y": 1137
             }
-        },
-        "timeout": 5000
+        }
     },
     "可领取-点击领取": {
         "recognition": {
@@ -324,6 +324,7 @@
         "action": {
             "type": "Click"
         },
+        "timeout": 3000,
         "next": [
             "检查队伍"
         ],
@@ -332,8 +333,7 @@
                 "x": 303,
                 "y": 1150
             }
-        },
-        "timeout": 3000
+        }
     },
     "培养协助-支援1": {
         "recognition": {
@@ -655,52 +655,31 @@
             }
         }
     },
-    "多次点击（指挥室）": {
+    "返回（远征）": {
         "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "眼睛.png"
-                ],
-                "threshold": [
-                    0.95
-                ]
-            }
-        },
-        "next": [
-            "点关闭按钮（指挥室）"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 4783,
-                "y": 641
-            }
-        }
-    },
-    "左上角返回（远征）": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "左上角返回.png"
-                ]
-            }
+            "type": "DirectHit"
         },
         "action": {
-            "type": "Click"
+            "type": "ClickKey",
+            "param": {
+                "key": 4
+            }
         },
-        "post_delay": 5000,
         "next": [
-            "[JumpBack]多次点击（指挥室）",
+            "兜底（指挥室）",
             "确认返回（指挥室）"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4463,
-                "y": 670
+                "x": 4460,
+                "y": 725
             }
         },
-        "timeout": 5000
+        "max_hit": 3,
+        "on_error": [
+            "返回（远征）"
+        ],
+        "timeout": 1000
     },
     "开始1": {
         "recognition": {
@@ -750,6 +729,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "取消"
         ],
@@ -758,8 +738,7 @@
                 "x": 3823,
                 "y": 690
             }
-        },
-        "timeout": 5000
+        }
     },
     "指挥室": {
         "recognition": {
@@ -774,6 +753,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "全部收集"
         ],
@@ -782,8 +762,7 @@
                 "x": -1297,
                 "y": 730
             }
-        },
-        "timeout": 5000
+        }
     },
     "推荐1": {
         "recognition": {
@@ -804,6 +783,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "开始1"
         ],
@@ -812,8 +792,7 @@
                 "x": 1903,
                 "y": 690
             }
-        },
-        "timeout": 5000
+        }
     },
     "推荐2": {
         "recognition": {
@@ -834,6 +813,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "开始2"
         ],
@@ -842,8 +822,7 @@
                 "x": 3503,
                 "y": 690
             }
-        },
-        "timeout": 5000
+        }
     },
     "检查队伍": {
         "recognition": {
@@ -889,6 +868,7 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "取消"
         ],
@@ -896,28 +876,6 @@
             "position": {
                 "x": 623,
                 "y": 515
-            }
-        },
-        "timeout": 5000
-    },
-    "点关闭按钮（指挥室）": {
-        "pre_delay": 1000,
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    40,
-                    22,
-                    44,
-                    28
-                ]
-            }
-        },
-        "post_delay": 5000,
-        "$__mpe_code": {
-            "position": {
-                "x": 5103,
-                "y": 655
             }
         }
     },
@@ -938,8 +896,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4783,
-                "y": 982
+                "x": 4811,
+                "y": 676
             }
         }
     },
@@ -956,6 +914,7 @@
             }
         },
         "post_delay": 5000,
+        "timeout": 3000,
         "next": [
             "远征探索"
         ],
@@ -964,8 +923,7 @@
                 "x": -657,
                 "y": 730
             }
-        },
-        "timeout": 3000
+        }
     },
     "结束任务（指挥室）": {
         "action": {
@@ -974,8 +932,8 @@
         "post_delay": 5000,
         "$__mpe_code": {
             "position": {
-                "x": 5103,
-                "y": 1029
+                "x": 5184,
+                "y": 718
             }
         }
     },
@@ -1006,6 +964,7 @@
         }
     },
     "选队伍1": {
+        "timeout": 5000,
         "next": [
             "培养协助1",
             "培养协助-防卫1",
@@ -1018,10 +977,10 @@
                 "x": 943,
                 "y": 730
             }
-        },
-        "timeout": 5000
+        }
     },
     "选队伍2": {
+        "timeout": 5000,
         "next": [
             "培养协助2",
             "培养协助-防卫2",
@@ -1034,7 +993,34 @@
                 "x": 2543,
                 "y": 730
             }
+        }
+    },
+    "兜底（指挥室）": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    557,
+                    311,
+                    165,
+                    41
+                ],
+                "expected": [
+                    "是否退出游戏?"
+                ]
+            }
         },
-        "timeout": 5000
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    684,
+                    440,
+                    96,
+                    31
+                ]
+            }
+        },
+        "post_delay": 2000
     }
 }

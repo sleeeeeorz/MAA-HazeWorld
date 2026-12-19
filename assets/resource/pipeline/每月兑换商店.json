@@ -3,17 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1794249093121,
+            "lastSyncTime": 1797658299207,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\MAA\\MAA-HazeWorld\\assets\\resource\\pipeline\\每月兑换商店.json",
             "savedViewport": {
-                "x": 735,
-                "y": 298,
-                "zoom": 0.2
+                "x": -1226,
+                "y": -2658,
+                "zoom": 1
             },
             "filename": "每月兑换商店",
-            "version": "v2.1.1"
+            "version": "v2.2.0"
         }
     },
     "兑换商店": {
@@ -68,6 +68,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "新建节点77"
         ],
@@ -76,8 +77,7 @@
                 "x": 641,
                 "y": -1671
             }
-        },
-        "timeout": 5000
+        }
     },
     "原始核心碎片": {
         "recognition": {
@@ -93,6 +93,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "新建节点77"
         ],
@@ -101,8 +102,7 @@
                 "x": 641,
                 "y": -1324
             }
-        },
-        "timeout": 5000
+        }
     },
     "原始核心结晶": {
         "recognition": {
@@ -118,6 +118,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "新建节点77"
         ],
@@ -126,8 +127,7 @@
                 "x": 641,
                 "y": -566
             }
-        },
-        "timeout": 5000
+        }
     },
     "原始核心芯片": {
         "recognition": {
@@ -143,6 +143,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "新建节点77"
         ],
@@ -151,8 +152,7 @@
                 "x": 641,
                 "y": -219
             }
-        },
-        "timeout": 5000
+        }
     },
     "周度检查": {
         "recognition": {
@@ -165,6 +165,7 @@
                 }
             }
         },
+        "timeout": 5000,
         "next": [
             "荣誉凭证"
         ],
@@ -173,8 +174,7 @@
                 "x": -639,
                 "y": 3238
             }
-        },
-        "timeout": 5000
+        }
     },
     "商城-每月兑换": {
         "recognition": {
@@ -195,6 +195,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "月度检查",
             "周度检查"
@@ -204,10 +205,10 @@
                 "x": -959,
                 "y": 173
             }
-        },
-        "timeout": 5000
+        }
     },
     "商店扫描": {
+        "timeout": 5000,
         "next": [
             "耀闪的残响",
             "定向调度卷",
@@ -229,8 +230,7 @@
                 "x": 321,
                 "y": 112
             }
-        },
-        "timeout": 5000
+        }
     },
     "商店滑动": {
         "max_hit": 5,
@@ -261,28 +261,6 @@
             }
         }
     },
-    "多次点击（每月兑换）": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "眼睛.png"
-                ],
-                "threshold": [
-                    0.95
-                ]
-            }
-        },
-        "next": [
-            "点关闭按钮（每月兑换）"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1921,
-                "y": 2807
-            }
-        }
-    },
     "定向调度卷": {
         "recognition": {
             "type": "OCR",
@@ -295,6 +273,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "新建节点77"
         ],
@@ -303,8 +282,7 @@
                 "x": 641,
                 "y": 128
             }
-        },
-        "timeout": 5000
+        }
     },
     "定向调度卷-友情": {
         "recognition": {
@@ -319,6 +297,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "新建节点63"
         ],
@@ -327,8 +306,7 @@
                 "x": 321,
                 "y": 3120
             }
-        },
-        "timeout": 5000
+        }
     },
     "已兑换-友情": {
         "post_delay": 1000,
@@ -355,6 +333,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "新建节点64"
         ],
@@ -363,8 +342,7 @@
                 "x": 641,
                 "y": 3120
             }
-        },
-        "timeout": 5000
+        }
     },
     "新建节点64": {
         "recognition": {
@@ -402,6 +380,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "新建节点78"
         ],
@@ -410,8 +389,7 @@
                 "x": 961,
                 "y": 492
             }
-        },
-        "timeout": 5000
+        }
     },
     "新建节点78": {
         "recognition": {
@@ -469,16 +447,16 @@
                 }
             }
         },
+        "timeout": 5000,
         "next": [
-            "返回-友情"
+            "返回（友情）"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 961,
                 "y": 2835
             }
-        },
-        "timeout": 5000
+        }
     },
     "月度检查": {
         "recognition": {
@@ -491,6 +469,7 @@
                 }
             }
         },
+        "timeout": 5000,
         "next": [
             "兑换商店"
         ],
@@ -499,8 +478,7 @@
                 "x": -639,
                 "y": 157
             }
-        },
-        "timeout": 5000
+        }
     },
     "标记（周度）": {
         "action": {
@@ -514,6 +492,7 @@
             }
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "定向调度卷-友情"
         ],
@@ -522,8 +501,7 @@
                 "x": 1,
                 "y": 3209
             }
-        },
-        "timeout": 5000
+        }
     },
     "标记（月度）": {
         "action": {
@@ -548,6 +526,7 @@
         }
     },
     "每月兑换商店": {
+        "timeout": 5000,
         "next": [
             "商城-每月兑换"
         ],
@@ -556,8 +535,7 @@
                 "x": -1279,
                 "y": 234
             }
-        },
-        "timeout": 5000
+        }
     },
     "浓缩能量合剂": {
         "recognition": {
@@ -573,6 +551,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "新建节点77"
         ],
@@ -580,28 +559,6 @@
             "position": {
                 "x": 641,
                 "y": 475
-            }
-        },
-        "timeout": 5000
-    },
-    "点关闭按钮（每月兑换）": {
-        "pre_delay": 1000,
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    40,
-                    22,
-                    44,
-                    28
-                ]
-            }
-        },
-        "post_delay": 1000,
-        "$__mpe_code": {
-            "position": {
-                "x": 2241,
-                "y": 2814
             }
         }
     },
@@ -639,6 +596,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "新建节点77"
         ],
@@ -647,8 +605,7 @@
                 "x": 641,
                 "y": 822
             }
-        },
-        "timeout": 5000
+        }
     },
     "绀紫的残响": {
         "recognition": {
@@ -664,6 +621,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "新建节点77"
         ],
@@ -672,20 +630,19 @@
                 "x": 641,
                 "y": 1169
             }
-        },
-        "timeout": 5000
+        }
     },
     "结束-友情": {
+        "timeout": 5000,
         "next": [
-            "返回-友情"
+            "返回（友情）"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 1281,
                 "y": 3190
             }
-        },
-        "timeout": 5000
+        }
     },
     "结束任务（每月兑换）": {
         "action": {
@@ -713,6 +670,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "新建节点77"
         ],
@@ -721,8 +679,7 @@
                 "x": 641,
                 "y": 1516
             }
-        },
-        "timeout": 5000
+        }
     },
     "耀闪的残响": {
         "recognition": {
@@ -738,6 +695,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "新建节点77"
         ],
@@ -746,8 +704,7 @@
                 "x": 641,
                 "y": 1863
             }
-        },
-        "timeout": 5000
+        }
     },
     "自选水晶1": {
         "recognition": {
@@ -765,6 +722,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "新建节点77"
         ],
@@ -773,8 +731,7 @@
                 "x": 641,
                 "y": 2210
             }
-        },
-        "timeout": 5000
+        }
     },
     "自选水晶2": {
         "recognition": {
@@ -792,6 +749,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "新建节点77"
         ],
@@ -800,8 +758,7 @@
                 "x": 641,
                 "y": 2609
             }
-        },
-        "timeout": 5000
+        }
     },
     "自选水晶3": {
         "recognition": {
@@ -819,6 +776,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "新建节点77"
         ],
@@ -827,8 +785,7 @@
                 "x": 641,
                 "y": -2070
             }
-        },
-        "timeout": 5000
+        }
     },
     "荣誉凭证": {
         "recognition": {
@@ -857,6 +814,7 @@
             }
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "标记（周度）",
             "定向调度卷-友情"
@@ -869,24 +827,17 @@
                 "x": -319,
                 "y": 3171
             }
-        },
-        "timeout": 5000
+        }
     },
-    "返回-友情": {
-        "recognition": {
-            "type": "TemplateMatch",
+    "返回（友情）": {
+        "action": {
+            "type": "ClickKey",
             "param": {
-                "template": [
-                    "左上角返回.png"
-                ]
+                "key": 4
             }
         },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 1000,
         "next": [
-            "[JumpBack]多次点击（每月兑换）",
+            "兜底（友情）",
             "确认返回（每月兑换）"
         ],
         "$__mpe_code": {
@@ -895,6 +846,41 @@
                 "y": 2836
             }
         },
-        "timeout": 5000
+        "max_hit": 3,
+        "on_error": [
+            "返回（友情）"
+        ],
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "timeout": 1000
+    },
+    "兜底（友情）": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    557,
+                    311,
+                    165,
+                    41
+                ],
+                "expected": [
+                    "是否退出游戏?"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    684,
+                    440,
+                    96,
+                    31
+                ]
+            }
+        },
+        "post_delay": 2000
     }
 }

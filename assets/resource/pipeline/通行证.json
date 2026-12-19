@@ -3,17 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1796692400595,
+            "lastSyncTime": 1797657355518,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\MAA\\MAA-HazeWorld\\assets\\resource\\pipeline\\通行证.json",
             "savedViewport": {
-                "x": 148,
-                "y": -2460,
+                "x": -1427,
+                "y": -2374,
                 "zoom": 0.79
             },
             "filename": "通行证",
-            "version": "v2.1.3"
+            "version": "v2.2.0"
         }
     },
     "一键领取（通行证·奖励页）": {
@@ -35,19 +35,19 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "获得资源（通行证·奖励页）"
         ],
         "on_error": [
-            "左上角返回（通行证）"
+            "返回（通行证）"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 2196,
                 "y": 3095
             }
-        },
-        "timeout": 5000
+        }
     },
     "一键领取（通行证）": {
         "recognition": {
@@ -68,19 +68,19 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "获得资源（通行证）"
         ],
         "on_error": [
-            "左上角返回（通行证）"
+            "返回（通行证）"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 1214,
                 "y": 3114
             }
-        },
-        "timeout": 5000
+        }
     },
     "任务（通行证）": {
         "recognition": {
@@ -105,34 +105,12 @@
             "一键领取（通行证）"
         ],
         "on_error": [
-            "左上角返回（通行证）"
+            "返回（通行证）"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 835,
                 "y": 3363
-            }
-        }
-    },
-    "多次点击（通行证）": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "眼睛.png"
-                ],
-                "threshold": [
-                    0.95
-                ]
-            }
-        },
-        "next": [
-            "点关闭按钮（通行证）"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 3395,
-                "y": 3739
             }
         }
     },
@@ -155,64 +133,45 @@
             "type": "Click"
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "一键领取（通行证·奖励页）"
         ],
         "on_error": [
-            "左上角返回（通行证）"
+            "返回（通行证）"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 1863,
                 "y": 3090
             }
-        },
-        "timeout": 5000
+        }
     },
-    "左上角返回（通行证）": {
-        "recognition": {
-            "type": "TemplateMatch",
+    "返回（通行证）": {
+        "action": {
+            "type": "ClickKey",
             "param": {
-                "template": [
-                    "左上角返回.png"
-                ]
+                "key": 4
             }
         },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 5000,
         "next": [
-            "[JumpBack]多次点击（通行证）",
+            "兜底（通行证）",
             "确认返回（通行证）"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2811,
-                "y": 3727
+                "x": 2856,
+                "y": 3626
             }
         },
-        "timeout": 5000
-    },
-    "点关闭按钮（通行证）": {
-        "pre_delay": 1000,
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    40,
-                    22,
-                    44,
-                    28
-                ]
-            }
+        "max_hit": 3,
+        "on_error": [
+            "返回（通行证）"
+        ],
+        "recognition": {
+            "type": "DirectHit"
         },
-        "$__mpe_code": {
-            "position": {
-                "x": 3908,
-                "y": 3772
-            }
-        }
+        "timeout": 1000
     },
     "确认返回（通行证）": {
         "recognition": {
@@ -231,8 +190,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3396,
-                "y": 3448
+                "x": 3400,
+                "y": 3598
             }
         }
     },
@@ -243,8 +202,8 @@
         "post_delay": 5000,
         "$__mpe_code": {
             "position": {
-                "x": 3935,
-                "y": 3474
+                "x": 3929,
+                "y": 3635
             }
         }
     },
@@ -269,16 +228,16 @@
             }
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
-            "左上角返回（通行证）"
+            "返回（通行证）"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 2489,
                 "y": 3108
             }
-        },
-        "timeout": 5000
+        }
     },
     "获得资源（通行证）": {
         "recognition": {
@@ -301,6 +260,7 @@
             }
         },
         "post_delay": 5000,
+        "timeout": 5000,
         "next": [
             "奖励（通行证）"
         ],
@@ -309,8 +269,7 @@
                 "x": 1539,
                 "y": 3122
             }
-        },
-        "timeout": 5000
+        }
     },
     "通行证": {
         "recognition": {
@@ -331,6 +290,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "任务（通行证）"
         ],
@@ -339,7 +299,34 @@
                 "x": 368,
                 "y": 3353
             }
+        }
+    },
+    "兜底（通行证）": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    557,
+                    311,
+                    165,
+                    41
+                ],
+                "expected": [
+                    "是否退出游戏?"
+                ]
+            }
         },
-        "timeout": 5000
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    684,
+                    440,
+                    96,
+                    31
+                ]
+            }
+        },
+        "post_delay": 2000
     }
 }
