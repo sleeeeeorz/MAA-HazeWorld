@@ -33,10 +33,14 @@ jobs:
       - name: Install Mesa Vulkan (software rendering)
         run: |
           sudo apt-get update
-          sudo apt-get install -y mesa-vulkan-drivers libvulkan1
+          sudo apt-get install -y mesa-vulkan-drivers libvulkan1 vulkan-tools
+          ls /usr/share/vulkan/icd.d/ || true
+          vulkaninfo --summary 2>&1 | head -40 || true
 
       - name: Run maa-checker
         run: |
+          export VK_ICD_FILENAMES=$(ls /usr/share/vulkan/icd.d/ | grep -i lvp | sed 's|^|/usr/share/vulkan/icd.d/|' | head -n 1)
+          echo "VK_ICD_FILENAMES=$VK_ICD_FILENAMES"
           npm ci
           npx @nekosu/maa-tools check
 
